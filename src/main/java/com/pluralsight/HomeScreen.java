@@ -15,7 +15,22 @@ public class HomeScreen {
         printWelcomeMessage();
         do {
             printOptions();
-        } while (!Util.userPrompt().equalsIgnoreCase("0"));
+        } while (!selectOption(Util.userPrompt()).equalsIgnoreCase("0"));
+    }
+
+    private String selectOption (String option) {
+        switch (option) {
+            case "1" -> processNewOrder();
+            default -> {
+                return option;
+            }
+        }
+        return option;
+    }
+
+    private void processNewOrder () {
+        OrderScreen newOrder = new OrderScreen();
+        newOrder.orderScreenDisplay();
     }
 
     private void printWelcomeMessage () {
