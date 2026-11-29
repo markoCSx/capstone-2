@@ -1,5 +1,8 @@
 package com.pluralsight;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class OrderScreen {
     private Order cart;
     private String orderScreenOptions = """
@@ -10,8 +13,15 @@ public class OrderScreen {
             0) Cancel Order
             """;
 
+    public static List<String> drinkScreenOptions;
+
     public OrderScreen () {
         this.cart = new Order();
+        drinkScreenOptions = List.of("1) Pepsi",
+                "2) Coca-Cola",
+                "3) Dr Pepper" ,
+                "4) Health Potion",
+                "5) Mana Potion");
     }
 
     public void orderScreenDisplay () {
@@ -34,7 +44,9 @@ public class OrderScreen {
     }
 
     private void addDrink () {
-
+        for (int i = 0; i < drinkScreenOptions.size(); i++) {
+            System.out.println(drinkScreenOptions.get(i));
+        }
     }
 
     private void printOptions () {
