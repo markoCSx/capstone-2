@@ -10,17 +10,15 @@ public class OrderScreen {
 
     public OrderScreen () {
         this.cart = new Order();
-        options.put(Menu.ORDER, List.of("1) Add Pizza",
-                "2) Add Drink",
-                "3) Add Garlic Knots",
-                "4) Checkout",
-                "0) Cancel Order"));
-        options.put(Menu.DRINK, List.of("1) Pepsi",
-                "2) Coca-Cola",
-                "3) Dr Pepper" ,
-                "4) Health Potion",
-                "5) Mana Potion",
-                "0) Cancel Drink"));
+        options.put(Menu.ORDER, List.of("Add Pizza",
+                "Add Drink",
+                "Add Garlic Knots",
+                "Checkout"));
+        options.put(Menu.DRINK, List.of("Pepsi",
+                "Coca-Cola",
+                "Dr Pepper" ,
+                "Health Potion",
+                "Mana Potion"));
     }
 
     public void orderScreenDisplay () {
@@ -48,15 +46,16 @@ public class OrderScreen {
 
     private void printOptions (Menu name) {
         for (int i = 0; i < options.get(name).size(); i++) {
-            System.out.println(options.get(name).get(i));
+            System.out.println((i + 1) + ") " + options.get(name).get(i));
         }
+        System.out.println("0) Cancel " + name);
     }
 
     public void addOrderScreenOption (String option) {
-        orderScreenOptions.add(option);
+        options.get(Menu.ORDER).add(option);
     }
 
     public void addDrinkScreenOption (String option) {
-        drinkScreenOptions.add(option);
+        options.get(Menu.DRINK).add(option);
     }
 }
