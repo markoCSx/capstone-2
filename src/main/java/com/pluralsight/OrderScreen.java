@@ -1,6 +1,5 @@
 package com.pluralsight;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -24,10 +23,9 @@ public class OrderScreen {
     public void orderScreenDisplay () {
         do {
             printOptions(Menu.ORDER);
-        } while (!selectOption(Util.userPrompt()).equals("0"));
+        } while (!orderScreenOptionSelect(Util.userPrompt()).equals("0"));
     }
-
-    private String selectOption (String option) {
+    private String orderScreenOptionSelect (String option) {
         switch (option) {
             case "1" -> {}
             case "2" -> addDrink();
@@ -41,7 +39,18 @@ public class OrderScreen {
     }
 
     private void addDrink () {
-        printOptions(Menu.DRINK);
+        do {
+            printOptions(Menu.DRINK);
+        } while (!Util.userPrompt().equals("0"));
+    }
+    private String drinkOptionSelect (String option) {
+        try {
+            //CART
+        }
+        catch (RuntimeException e) {
+            System.err.println("Invalid Choice");
+        }
+        return option;
     }
 
     private void printOptions (Menu name) {
