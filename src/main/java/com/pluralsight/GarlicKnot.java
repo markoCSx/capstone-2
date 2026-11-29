@@ -1,4 +1,4 @@
 package com.pluralsight;
 
-public class GarlicKnot {
+public class GarlicKnot{
 }

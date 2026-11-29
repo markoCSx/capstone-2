@@ -18,6 +18,9 @@ public class OrderScreen {
                 "Dr Pepper" ,
                 "Health Potion",
                 "Mana Potion"));
+        options.put(Menu.SIZE, List.of("Large",
+                "Medium",
+                "Small"));
     }
 
     public void orderScreenDisplay () {
@@ -39,18 +42,33 @@ public class OrderScreen {
     }
 
     private void addDrink () {
+        String name = "";
+        Menu size = Menu.DEFAULT;
+        String sizeSelect = "";
         do {
             printOptions(Menu.DRINK);
-        } while (!Util.userPrompt().equals("0"));
-    }
-    private String drinkOptionSelect (String option) {
-        try {
-            //CART
-        }
-        catch (RuntimeException e) {
-            System.err.println("Invalid Choice");
-        }
-        return option;
+            try {
+                name = options.get(Menu.DRINK).get(Integer.parseInt(Util.userPrompt()) - 1);
+            do {
+                printOptions(Menu.SIZE);
+                sizeSelect = Util.userPrompt();
+                switch (sizeSelect) {
+                    case "1" -> size = Menu.LARGE;
+                    case "2" -> size = Menu.MEDIUM;
+                    case "3" -> size = Menu.SMALL;
+                    case "0" -> name = "";
+                    default -> {
+                        return;
+                     }
+                }
+            } while (!sizeSelect.equals("0") && size == Menu.DEFAULT);
+            }
+            catch (RuntimeException e) {
+                name = "";
+                System.err.println("Invalid Option");
+            }
+        } while (name.isEmpty());
+        cart.addItem(new Drink(name, size));
     }
 
     private void printOptions (Menu name) {

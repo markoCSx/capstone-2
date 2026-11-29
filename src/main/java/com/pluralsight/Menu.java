@@ -1,5 +1,5 @@
 package com.pluralsight;
 
 public enum Menu {
-    ORDER, DRINK
+    ORDER, DRINK, SMALL, MEDIUM, LARGE, SIZE, DEFAULT
 }
