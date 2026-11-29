@@ -5,18 +5,17 @@ import java.util.List;
 
 public class OrderScreen {
     private Order cart;
-    private String orderScreenOptions = """
-            1) Add Pizza
-            2) Add Drink
-            3) Add Garlic Knots
-            4) Checkout
-            0) Cancel Order
-            """;
+    private static List<String> orderScreenOptions;
 
-    public static List<String> drinkScreenOptions;
+    private static List<String> drinkScreenOptions;
 
     public OrderScreen () {
         this.cart = new Order();
+        orderScreenOptions = List.of("1) Add Pizza",
+                "2) Add Drink",
+                "3) Add Garlic Knots",
+                "4) Checkout",
+                "0) Cancel Order");
         drinkScreenOptions = List.of("1) Pepsi",
                 "2) Coca-Cola",
                 "3) Dr Pepper" ,
@@ -51,5 +50,13 @@ public class OrderScreen {
 
     private void printOptions () {
         System.out.println(orderScreenOptions);
+    }
+
+    public void addOrderScreenOption (String option) {
+        orderScreenOptions.add(option);
+    }
+
+    public void addDrinkScreenOption (String option) {
+        drinkScreenOptions.add(option);
     }
 }
