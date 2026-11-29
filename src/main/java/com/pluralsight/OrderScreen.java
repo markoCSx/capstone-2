@@ -1,32 +1,31 @@
 package com.pluralsight;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class OrderScreen {
     private Order cart;
-    private static List<String> orderScreenOptions;
-
-    private static List<String> drinkScreenOptions;
+    private static HashMap<Menu, List<String>> options = new HashMap<>();
 
     public OrderScreen () {
         this.cart = new Order();
-        orderScreenOptions = List.of("1) Add Pizza",
+        options.put(Menu.ORDER, List.of("1) Add Pizza",
                 "2) Add Drink",
                 "3) Add Garlic Knots",
                 "4) Checkout",
-                "0) Cancel Order");
-        drinkScreenOptions = List.of("1) Pepsi",
+                "0) Cancel Order"));
+        options.put(Menu.DRINK, List.of("1) Pepsi",
                 "2) Coca-Cola",
                 "3) Dr Pepper" ,
                 "4) Health Potion",
                 "5) Mana Potion",
-                "0) Cancel Drink");
+                "0) Cancel Drink"));
     }
 
     public void orderScreenDisplay () {
         do {
-            printOptions();
+            printOptions(Menu.ORDER);
         } while (!selectOption(Util.userPrompt()).equals("0"));
     }
 
@@ -44,14 +43,12 @@ public class OrderScreen {
     }
 
     private void addDrink () {
-        for (int i = 0; i < drinkScreenOptions.size(); i++) {
-            System.out.println(drinkScreenOptions.get(i));
-        }
+        printOptions(Menu.DRINK);
     }
 
-    private void printOptions () {
-        for (int i = 0; i < orderScreenOptions.size(); i++) {
-            System.out.println(orderScreenOptions.get(i));
+    private void printOptions (Menu name) {
+        for (int i = 0; i < options.get(name).size(); i++) {
+            System.out.println(options.get(name).get(i));
         }
     }
 
