@@ -15,7 +15,7 @@ public class HomeScreen {
         printWelcomeMessage();
         do {
             printOptions();
-        } while (!selectOption(Util.userPrompt()).equalsIgnoreCase("0"));
+        } while (!selectOption(Util.userPrompt()).equals("0"));
     }
 
     private String selectOption (String option) {

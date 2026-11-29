@@ -17,7 +17,24 @@ public class OrderScreen {
     public void orderScreenDisplay () {
         do {
             printOptions();
-        } while (!Util.userPrompt().equalsIgnoreCase("0"));
+        } while (!selectOption(Util.userPrompt()).equals("0"));
+    }
+
+    private String selectOption (String option) {
+        switch (option) {
+            case "1" -> {}
+            case "2" -> addDrink();
+            case "3" -> {}
+            case "4" -> {}
+            default -> {
+                return option;
+            }
+        }
+        return option;
+    }
+
+    private void addDrink () {
+
     }
 
     private void printOptions () {
