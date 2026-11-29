@@ -69,6 +69,7 @@ public class OrderScreen {
             }
         } while (name.isEmpty());
         cart.addItem(new Drink(name, size));
+        cart.getBill();
     }
 
     private void printOptions (Menu name) {

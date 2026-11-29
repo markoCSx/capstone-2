@@ -13,4 +13,10 @@ public class Order {
         cart.add(item);
     }
 
+    public void getBill () {
+        for (Item item : cart) {
+            System.out.println(item);
+        }
+    }
+
 }
