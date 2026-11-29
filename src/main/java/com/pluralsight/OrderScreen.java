@@ -20,7 +20,8 @@ public class OrderScreen {
                 "2) Coca-Cola",
                 "3) Dr Pepper" ,
                 "4) Health Potion",
-                "5) Mana Potion");
+                "5) Mana Potion",
+                "0) Cancel Drink");
     }
 
     public void orderScreenDisplay () {
@@ -49,7 +50,9 @@ public class OrderScreen {
     }
 
     private void printOptions () {
-        System.out.println(orderScreenOptions);
+        for (int i = 0; i < orderScreenOptions.size(); i++) {
+            System.out.println(orderScreenOptions.get(i));
+        }
     }
 
     public void addOrderScreenOption (String option) {
