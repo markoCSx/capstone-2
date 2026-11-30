@@ -13,8 +13,7 @@ public class OrderScreen {
     public void orderScreenDisplay () {
         String optionSelect = "";
         do {
-            System.out.println(Messages.ORDER_SCREEN_OPTIONS);
-            optionSelect = Util.userPrompt();
+            optionSelect = Util.userPrompt(Messages.ORDER_SCREEN_OPTIONS);
             switch (optionSelect) {
                 case "1" -> {
                 }
@@ -31,13 +30,13 @@ public class OrderScreen {
     }
 
     private void addDrink () {
+        String optionSelection = "";
         String name = "";
         Size size = Size.DEFAULT;
         do {
             do {
-                System.out.println(Messages.DRINK_SCREEN_OPTIONS);
-                Util.optionSelect = Util.userPrompt();
-                switch (Util.optionSelect) {
+                optionSelection = Util.userPrompt(Messages.DRINK_SCREEN_OPTIONS);
+                switch (optionSelection) {
                     case "1" -> name = "Pepsi";
                     case "2" -> name = "Coca-Cola";
                     case "3" -> name = "Dr Pepper";
@@ -52,18 +51,17 @@ public class OrderScreen {
                 }
             } while (name.isEmpty());
             do {
-                System.out.println(Messages.DRINK_SIZES_SCREEN_OPTIONS);
-                Util.optionSelect = Util.userPrompt();
-                switch (Util.optionSelect) {
-                    case "1" -> size = Size.LARGE;
-                    case "2" -> size = Size.MEDIUM;
+                optionSelection = Util.userPrompt(Messages.DRINK_SIZES_SCREEN_OPTIONS);
+                switch (optionSelection) {
                     case "3" -> size = Size.SMALL;
+                    case "2" -> size = Size.MEDIUM;
+                    case "1" -> size = Size.LARGE;
                     case "0" -> name = "";
                     default -> {
                         return;
                      }
                 }
-            } while (!Util.optionSelect.equals("0") && size == Size.DEFAULT);
+            } while (!optionSelection.equals("0") && size == Size.DEFAULT);
         } while (name.isEmpty());
         cart.addItem(new Drink(name, size));
         cart.getBill();

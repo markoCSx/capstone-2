@@ -5,10 +5,9 @@ import java.util.Scanner;
 public abstract class Util {
     public static Scanner scanner = new Scanner(System.in);
 
-    public static String optionSelect = "";
-
-    public static String userPrompt () {
+    public static String userPrompt (String message) {
         String userText;
+        System.out.println(message);
         userText = scanner.nextLine();
         return userText;
     }
