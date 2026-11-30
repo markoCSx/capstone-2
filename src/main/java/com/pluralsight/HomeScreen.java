@@ -1,31 +1,14 @@
 package com.pluralsight;
 
 public class HomeScreen {
-    private String welcomeMessage = """
-            Welcome!
-            """;
-
-    private String homeScreenOptions = """
-                    Please choose one of the options presented below
-                    1) New Order
-                    0) Exit
-                    """;
 
     public void homeScreenDisplay () {
-        printWelcomeMessage();
+        System.out.println(Messages.WELCOME_MESSAGE);
         do {
-            printOptions();
-        } while (!selectOption(Util.userPrompt()).equals("0"));
-    }
-
-    private String selectOption (String option) {
-        switch (option) {
-            case "1" -> processNewOrder();
-            default -> {
-                return option;
-            }
-        }
-        return option;
+            System.out.println(Messages.HOME_SCREEN_OPTIONS);
+            Util.optionSelect = Util.userPrompt();
+            if (Util.optionSelect.equals("1")) { processNewOrder(); }
+        } while (!Util.optionSelect.equals("0"));
     }
 
     private void processNewOrder () {
@@ -33,11 +16,4 @@ public class HomeScreen {
         newOrder.orderScreenDisplay();
     }
 
-    private void printWelcomeMessage () {
-        System.out.println(welcomeMessage);
-    }
-
-    private void printOptions () {
-        System.out.println(homeScreenOptions);
-    }
 }

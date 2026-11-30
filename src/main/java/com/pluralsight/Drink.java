@@ -3,17 +3,17 @@ package com.pluralsight;
 import java.math.BigDecimal;
 
 public class Drink extends Item{
-    private Menu size;
+    private Size size;
 
-    public Drink(String name, Menu size) {
+    public Drink(String name, Size size) {
         super(name);
         this.size = size;
     }
 
     public BigDecimal getCost () {
-        if (size == Menu.LARGE) {
+        if (size == Size.LARGE) {
             return new BigDecimal("3.00");
-        }else if (size == Menu.MEDIUM) {
+        }else if (size == Size.MEDIUM) {
             return new BigDecimal("2.50");
         } else {
              return new BigDecimal("2.00");

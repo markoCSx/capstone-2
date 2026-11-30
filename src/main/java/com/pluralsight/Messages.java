@@ -1,0 +1,42 @@
+package com.pluralsight;
+
+public class Messages {
+
+    public static String WELCOME_MESSAGE = """
+            Welcome!
+            """;
+
+    public static String HOME_SCREEN_OPTIONS = """
+                    Please choose one of the options presented below
+                    1) New Order
+                    0) Exit
+                    """;
+
+    public static String ORDER_SCREEN_OPTIONS = """
+                1) Add Pizza
+                2) Add Drink
+                3) Add Garlic Knots
+                4) Checkout
+                0) Cancel Order
+                """;
+
+    public static String DRINK_SCREEN_OPTIONS = """
+            1) Pepsi
+            2) Coca-Cola
+            3) Dr Pepper
+            4) Health Potion
+            5) Mana Potion
+            0) Cancel Drink
+            """;
+
+    public static String DRINK_SIZES_SCREEN_OPTIONS = """
+            1) Small
+            2) Medium
+            3) Large
+            0) Change Drink
+            """;
+
+    public static String asd () {
+        return "asdas";
+    }
+}
