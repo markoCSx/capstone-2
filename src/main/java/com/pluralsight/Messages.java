@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import java.util.List;
+
 public class Messages {
 
     public static String WELCOME_MESSAGE = """
@@ -60,5 +62,22 @@ public class Messages {
             0) Change Pizza Size
             """;
 
+    public static String EXTRA_SCREEN_OPTIONS = """
+            Would you like extra?
+            (Y/N)
+            """;
 
+    public static String MEAT_SCREEN_OPTIONS = """
+            Would you like a meat topping?
+            (Y/N)
+            """;
+
+    public static String TOPPING_SCREEN_OPTIONS(List<String> type) {
+        String toppingsString = "Pick a Topping\n";
+        for (int i = 0; i < type.size(); i++) {
+            toppingsString += i + 1 + ") " + type.get(i) + " \n";
+        }
+        toppingsString += "0) Back";
+        return toppingsString;
+    }
 }
