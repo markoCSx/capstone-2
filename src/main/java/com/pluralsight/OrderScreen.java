@@ -72,7 +72,7 @@ public class OrderScreen {
     }
 
     public void addPizza () {
-        int screen = 1;
+        boolean pizza = false;
         int numOptionSelection = 0;
         String optionSelection = "";
         Size size = Size.DEFAULT;
@@ -81,46 +81,65 @@ public class OrderScreen {
         String sauce;
         do {
             switch (Util.screen) {
-                case 1 -> {
-                    optionSelection = Util.userPrompt(Messages.PIZZA_SIZE_SCREEN_OPTIONS);
-                    switch (optionSelection) {
-                        case "1" -> size = Size.SMALL;
-                        case "2" -> size = Size.MEDIUM;
-                        case "3" -> size = Size.LARGE;
-                        case "0" -> {
-                            return;
-                        }
-                        default -> {
-                            break;
-                        }
-                    }
-                    if (!size.equals(Size.DEFAULT)) {
-                        Util.screen ++;
-                    }
-                }
-                case 2 -> {
-                    optionSelection = Util.userPrompt(Messages.PIZZA_CRUST_SCREEN_OPTIONS);
-                    switch (optionSelection) {
-                        case "1" -> crust = "Thin";
-                        case "2" -> crust = "Regular";
-                        case "3" -> crust = "Thick";
-                        case "4" -> crust = "Cauliflower";
-                        case "0" -> {
-                            Util.screen --;
-                            break;
-                        }
-                        default -> {
-                            break;
-                        }
-                    }
-                    if (!crust.isEmpty()) {
-                        Util.screen ++;
-                    }
-                }
-                case 3 -> toppings = userPromptTopping(toppings, new Meat());
-                case 4 -> toppings = userPromptTopping(toppings, new Cheese());
+                case 1 -> size = pizzaSizePrompt(size);
+                case 2 -> crust = crustPrompt(crust);
+                case 3 ->
+//                case 3 -> toppings = userPromptTopping(toppings, new Meat());
+//                case 4 -> toppings = userPromptTopping(toppings, new Cheese());
+//                case 5 -> toppings = userPromptTopping(toppings, new Regular());
             }
-        } while (screen != 6);
+            optionSelection = Util.userPrompt(Messages.PIZZA_SCREEN_OPTIONS);
+            switch (optionSelection) {
+                case "1" -> size = pizzaSizePrompt(size);
+                case "2" -> crust = crustPrompt(crust);
+                case "3" ->
+                case "4" -> toppings = userPromptTopping(toppings, new Meat());
+                case "5" -> toppings = userPromptTopping(toppings, new Cheese());
+                case "6" -> toppings = userPromptTopping(toppings, new Regular());
+                case "7" ->
+            }
+            pizza = true;
+        } while (pizza);
+    }
+
+    public Size pizzaSizePrompt (Size size) {
+        String optionSelection = Util.userPrompt(Messages.PIZZA_SIZE_SCREEN_OPTIONS);
+        switch (optionSelection) {
+            case "1" -> size = Size.SMALL;
+            case "2" -> size = Size.MEDIUM;
+            case "3" -> size = Size.LARGE;
+            case "0" -> {
+                return size;
+            }
+            default -> {
+                break;
+            }
+        }
+        if (!size.equals(Size.DEFAULT)) {
+            Util.screen ++;
+        }
+        return size;
+    }
+
+    public String crustPrompt (String crust) {
+        String optionSelection = Util.userPrompt(Messages.PIZZA_CRUST_SCREEN_OPTIONS);
+        switch (optionSelection) {
+            case "1" -> crust = "Thin";
+            case "2" -> crust = "Regular";
+            case "3" -> crust = "Thick";
+            case "4" -> crust = "Cauliflower";
+            case "0" -> {
+                Util.screen --;
+                return crust;
+            }
+            default -> {
+                break;
+            }
+        }
+        if (!crust.isEmpty()) {
+            Util.screen ++;
+        }
+        return crust;
     }
 
     public ArrayList<Topping> userPromptTopping (ArrayList<Topping> toppings,Topping topping) {

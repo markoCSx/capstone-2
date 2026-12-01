@@ -9,13 +9,13 @@ public class Messages {
             """;
 
     public static String HOME_SCREEN_OPTIONS = """
-                    Please choose one of the options presented below
+                    Please select one of the options presented below
                     1) New Order
                     0) Exit
                     """;
 
     public static String ORDER_SCREEN_OPTIONS = """
-                Pick an Option
+                Select an Option
                 1) Add Pizza
                 2) Add Drink
                 3) Add Garlic Knots
@@ -34,7 +34,7 @@ public class Messages {
             """;
 
     public static String DRINK_SIZES_SCREEN_OPTIONS = """
-            Pick a size
+            Select a size
             1) Small
             2) Medium
             3) Large
@@ -46,7 +46,7 @@ public class Messages {
     }
 
     public static String PIZZA_SIZE_SCREEN_OPTIONS = """
-            Pick a size
+            Select a size
             1) Small
             2) Medium
             3) Large
@@ -54,7 +54,7 @@ public class Messages {
             """;
 
     public static String PIZZA_CRUST_SCREEN_OPTIONS = """
-            Pick a Crust
+            Select a Crust
             1) Thin
             2) Regular
             3) Thick
@@ -67,26 +67,28 @@ public class Messages {
             (Y/N)
             """;
 
-    public static String MEAT_SCREEN_OPTIONS = """
-            (0) to go back
-            Would you like to add a meat topping?
-            (Y/N)
+    public static String PIZZA_SCREEN_OPTIONS = """
+            Select an option
+            1) Change size
+            2) Change crust
+            3) Change sauce
+            4) Add/Remove meat toppings
+            5) Add/Remove cheese toppings
+            6) Add/Remove regular toppings
+            7) Add/Remove sides
             """;
 
-    public static String CHEESE_SCREEN_OPTIONS = """
-            (0) to go back
-            Would you like to add cheese?
-            (Y/N)
+    public static String SAUCE_SCREEN_OPTIONS = """
+            1) Marinara
+            2) Alfredo
+            3) Pesto
+            4) BBQ
+            5) Buffalo
+            6) Olive Oil
             """;
 
     public static String USER_PROMPT_TOPPING_OPTIONS(Topping topping) {
-        if (topping instanceof Meat) {
-            return MEAT_SCREEN_OPTIONS;
-        }
-        if (topping instanceof Cheese) {
-            return CHEESE_SCREEN_OPTIONS;
-        }
-        return "Blah";
+        return "(0) to go back\n" + "Would you like to add " + topping.getType() + " toppings?\n(Y/N)";
     }
 
     public static String TOPPING_SCREEN_OPTIONS(List<String> type) {
