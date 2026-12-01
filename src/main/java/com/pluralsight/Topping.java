@@ -6,17 +6,8 @@ public abstract class Topping{
     private String name;
     private String type;
     private boolean extra;
-    public Topping(){
 
-    }
-
-    public Topping(String name, String type, int extra) {
-        this.name = name;
-        this.type = type;
-        if (extra == 1) {
-            this.extra = true;
-        }
-    }
+    public Topping(){}
 
     public abstract List<String> getOptions ();
 

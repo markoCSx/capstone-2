@@ -68,9 +68,26 @@ public class Messages {
             """;
 
     public static String MEAT_SCREEN_OPTIONS = """
-            Would you like a meat topping?
+            (0) to go back
+            Would you like to add a meat topping?
             (Y/N)
             """;
+
+    public static String CHEESE_SCREEN_OPTIONS = """
+            (0) to go back
+            Would you like to add cheese?
+            (Y/N)
+            """;
+
+    public static String USER_PROMPT_TOPPING_OPTIONS(Topping topping) {
+        if (topping instanceof Meat) {
+            return MEAT_SCREEN_OPTIONS;
+        }
+        if (topping instanceof Cheese) {
+            return CHEESE_SCREEN_OPTIONS;
+        }
+        return "Blah";
+    }
 
     public static String TOPPING_SCREEN_OPTIONS(List<String> type) {
         String toppingsString = "Pick a Topping\n";

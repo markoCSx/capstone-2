@@ -80,7 +80,7 @@ public class OrderScreen {
         ArrayList<Topping> toppings = new ArrayList<>();
         String sauce;
         do {
-            switch (screen) {
+            switch (Util.screen) {
                 case 1 -> {
                     optionSelection = Util.userPrompt(Messages.PIZZA_SIZE_SCREEN_OPTIONS);
                     switch (optionSelection) {
@@ -95,7 +95,7 @@ public class OrderScreen {
                         }
                     }
                     if (!size.equals(Size.DEFAULT)) {
-                        screen ++;
+                        Util.screen ++;
                     }
                 }
                 case 2 -> {
@@ -106,39 +106,48 @@ public class OrderScreen {
                         case "3" -> crust = "Thick";
                         case "4" -> crust = "Cauliflower";
                         case "0" -> {
-                            screen --;
+                            Util.screen --;
+                            break;
                         }
                         default -> {
                             break;
                         }
                     }
                     if (!crust.isEmpty()) {
-                        screen ++;
+                        Util.screen ++;
                     }
                 }
-                case 3 -> {
-                    numOptionSelection = Util.userPromptTopping(Messages.MEAT_SCREEN_OPTIONS);
-                    if (numOptionSelection == 1) {
-                        Topping newTopping = new Meat();
-                        newTopping = addTopping(newTopping);
-                        if (newTopping != null){
-                            toppings.add(newTopping);
-                        }
-                    } else if (numOptionSelection == 0) {
-                        screen ++;
-                    }
-                }
+                case 3 -> toppings = userPromptTopping(toppings, new Meat());
+                case 4 -> toppings = userPromptTopping(toppings, new Cheese());
             }
         } while (screen != 6);
-
     }
 
-    public Topping addTopping (Topping topping) {
+    public ArrayList<Topping> userPromptTopping (ArrayList<Topping> toppings,Topping topping) {
+        String optionSelection = "";
+        optionSelection = Util.userPrompt(Messages.USER_PROMPT_TOPPING_OPTIONS(topping));
+        switch (optionSelection) {
+            case "y" -> {
+                toppings = addTopping(toppings, topping);
+            }
+            case "n" -> Util.screen ++;
+            case "0" -> {
+                Util.screen --;
+                return toppings;
+            }
+            default -> {
+                return toppings;
+            }
+        }
+        return toppings;
+    }
+
+    public ArrayList<Topping> addTopping (ArrayList<Topping> toppings, Topping topping) {
         int numOptionSelection = -1;
         int extra = -1;
         numOptionSelection = Util.userPromptInt(Messages.TOPPING_SCREEN_OPTIONS(topping.getOptions()));
         if (numOptionSelection == 0) {
-            return null;
+            return toppings;
         }
         try {
             topping.setName(topping.getOptions().get(numOptionSelection - 1));
@@ -150,9 +159,10 @@ public class OrderScreen {
             }
         } catch (Exception e) {
             System.err.println("Invalid Entry");
-            return null;
+            return toppings;
         }
-        return topping;
+        toppings.add(topping);
+        return toppings;
     }
 
     public void confirmItem (Item item) {

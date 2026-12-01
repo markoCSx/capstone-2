@@ -9,7 +9,6 @@ public class Cheese extends Topping {
             "Goat Cheese",
             "Feta");
 
-
     public Cheese() {
         super.setType("Cheese");
     }

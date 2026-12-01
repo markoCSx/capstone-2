@@ -4,6 +4,9 @@ import java.util.Scanner;
 
 public abstract class Util {
     public static Scanner scanner = new Scanner(System.in);
+    public static int screen = 1;
+    public Topping topping;
+    public String optionSelect;
 
     public static String userPrompt (String message) {
         String userText;
@@ -23,17 +26,6 @@ public abstract class Util {
         }
         return userText;
     }
-    public static int userPromptTopping (String message) {
-        String userText;
-        System.out.println(message);
-        userText = scanner.nextLine();
-        if (userText.equalsIgnoreCase("y")) {
-            return 1;
-        } else if (userText.equalsIgnoreCase("n")) {
-            return 0;
-        }
-        return -1;
-    }
 
     public static int userPromptExtra (String message) {
         String userText;
@@ -41,11 +33,11 @@ public abstract class Util {
         userText = scanner.nextLine();
         if (userText.equalsIgnoreCase("y")) {
             return 1;
-        } else if (userText.equalsIgnoreCase("n")) {
-            return 0;
-        } else {
-            System.err.println("Invalid Entry");
-            return -1;
         }
+        if (userText.equalsIgnoreCase("n")) {
+            return 0;
+        }
+        System.err.println("Invalid Entry");
+        return -1;
     }
 }

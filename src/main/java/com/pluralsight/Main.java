@@ -4,7 +4,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        //TODO: Make homescreen and orderscreen modifiable || Make menu look nice, maybe order a slice of pizza
+        //TODO: Make homescreen and orderscreen modifiable || Make menu look nice, maybe order a slice of pizza || Change variable names
         HomeScreen home = new HomeScreen();
         home.homeScreenDisplay();
     }
