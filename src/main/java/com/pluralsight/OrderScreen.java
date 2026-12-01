@@ -46,7 +46,7 @@ public class OrderScreen {
                         return;
                     }
                     default -> {
-                        return;
+                        break;
                     }
                 }
             } while (name.isEmpty());
@@ -58,7 +58,7 @@ public class OrderScreen {
                     case "1" -> size = Size.LARGE;
                     case "0" -> name = "";
                     default -> {
-                        return;
+                        break;
                      }
                 }
             } while (!optionSelection.equals("0") && size == Size.DEFAULT);
@@ -73,10 +73,42 @@ public class OrderScreen {
     }
 
     public void addPizza () {
+        String optionSelection = "";
         Size size = Size.DEFAULT;
         String crust = "";
         ArrayList<Topping> toppings = new ArrayList<>();
         String sauce;
+        do {
+            optionSelection = Util.userPrompt(Messages.PIZZA_SIZE_SCREEN_OPTIONS);
+            switch (optionSelection) {
+                case "1" -> size = Size.SMALL;
+                case "2" -> size = Size.MEDIUM;
+                case "3" -> size = Size.LARGE;
+                case "0" -> {
+                    return;
+                }
+                default -> {
+                    break;
+                }
+            }
+        } while (size == Size.DEFAULT);
+        do {
+            optionSelection = Util.userPrompt(Messages.PIZZA_CRUST_SCREEN_OPTIONS);
+            switch (optionSelection) {
+                case "1" -> crust = "Thin";
+                case "2" -> crust = "Regular";
+                case "3" -> crust = "Thick";
+                case "4" -> crust = "Cauliflower";
+                case "0" -> {
+                    size = Size.DEFAULT;
+                    break;
+                }
+                default -> {
+                    break;
+                }
+            }
+        } while (crust.isEmpty());
+
     }
 
     public void confirmItem (Item item) {

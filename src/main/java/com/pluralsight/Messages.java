@@ -13,6 +13,7 @@ public class Messages {
                     """;
 
     public static String ORDER_SCREEN_OPTIONS = """
+                Pick an Option
                 1) Add Pizza
                 2) Add Drink
                 3) Add Garlic Knots
@@ -21,6 +22,7 @@ public class Messages {
                 """;
 
     public static String DRINK_SCREEN_OPTIONS = """
+            Pick a Flavor
             1) Pepsi
             2) Coca-Cola
             3) Dr Pepper
@@ -30,6 +32,7 @@ public class Messages {
             """;
 
     public static String DRINK_SIZES_SCREEN_OPTIONS = """
+            Pick a size
             1) Small
             2) Medium
             3) Large
@@ -39,4 +42,23 @@ public class Messages {
     public static String CONFIRM_ITEM (Item item) {
         return "Add to cart\n" + item + "\n(Y/N)";
     }
+
+    public static String PIZZA_SIZE_SCREEN_OPTIONS = """
+            Pick a size
+            1) Small
+            2) Medium
+            3) Large
+            0) Cancel Pizza
+            """;
+
+    public static String PIZZA_CRUST_SCREEN_OPTIONS = """
+            Pick a Crust
+            1) Thin
+            2) Regular
+            3) Thick
+            4) Cauliflower
+            0) Change Pizza Size
+            """;
+
+
 }
