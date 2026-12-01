@@ -36,7 +36,7 @@ public class Messages {
             0) Change Drink
             """;
 
-    public static String asd () {
-        return "asdas";
+    public static String CONFIRM_ITEM (Item item) {
+        return "Add to cart\n" + item + "\n(Y/N)";
     }
 }

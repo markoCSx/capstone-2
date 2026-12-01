@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -18,8 +19,7 @@ public class OrderScreen {
                 case "1" -> {
                 }
                 case "2" -> addDrink();
-                case "3" -> {
-                }
+                case "3" -> addGarlicKnots();
                 case "4" -> {
                 }
                 default -> {
@@ -63,7 +63,29 @@ public class OrderScreen {
                 }
             } while (!optionSelection.equals("0") && size == Size.DEFAULT);
         } while (name.isEmpty());
-        cart.addItem(new Drink(name, size));
-        cart.getBill();
+        Drink drink = new Drink(name, size);
+        confirmItem(drink);
+    }
+
+    public void addGarlicKnots () {
+        GarlicKnot garlicKnot = new GarlicKnot();
+        confirmItem(garlicKnot);
+    }
+
+    public void addPizza () {
+        Size size = Size.DEFAULT;
+        String crust = "";
+        ArrayList<Topping> toppings = new ArrayList<>();
+        String sauce;
+    }
+
+    public void confirmItem (Item item) {
+        String optionSelection = "";
+        do {
+            optionSelection = Util.userPrompt(Messages.CONFIRM_ITEM(item));
+            if (optionSelection.equalsIgnoreCase("y")) {
+                cart.addItem(item);
+            }
+        } while (!optionSelection.equalsIgnoreCase("y") && !optionSelection.equalsIgnoreCase("n"));
     }
 }
