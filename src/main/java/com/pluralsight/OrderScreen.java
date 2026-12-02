@@ -29,6 +29,11 @@ public class OrderScreen {
 
     private void removeItem() {
        ArrayList<Integer> indexes = cart.getItems();
+       if (indexes.isEmpty()) {
+           System.err.println("Empty Cart");
+           Util.userPrompt("Enter to continue");
+           return;
+       }
        int optionSelection = Util.userPromptInt(Messages.REMOVE_ITEM);
        if (optionSelection == 0) {
            return;
@@ -252,6 +257,9 @@ public class OrderScreen {
                 case "y" -> {
                     cart.addItem(item);
                     return true;
+                }
+                case "n" -> {
+                    break;
                 }
                 default -> {
                     System.err.println("Invalid Entry Please Try Again");

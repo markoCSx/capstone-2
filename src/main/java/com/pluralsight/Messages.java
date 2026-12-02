@@ -20,6 +20,7 @@ public class Messages {
                 2) Add Drink
                 3) Add Garlic Knots
                 4) Checkout
+                5) Remove an Item
                 0) Cancel Order
                 """;
 

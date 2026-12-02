@@ -9,6 +9,9 @@ public class HomeScreen {
             optionSelection = Util.userPrompt(Messages.HOME_SCREEN_OPTIONS);
             switch (optionSelection) {
                 case "1" -> processNewOrder();
+                case "0" -> {
+                    break;
+                }
                 default -> {
                     System.err.println("Invalid Option Please Try Again");
                 }
