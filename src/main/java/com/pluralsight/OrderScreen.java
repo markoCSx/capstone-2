@@ -26,6 +26,10 @@ public class OrderScreen {
         } while (!optionSelect.equals("0"));
     }
 
+    private void checkOut() {
+
+    }
+
     private void addDrink () {
         String optionSelection = "";
         String name = "";
@@ -50,9 +54,9 @@ public class OrderScreen {
             do {
                 optionSelection = Util.userPrompt(Messages.DRINK_SIZES_SCREEN_OPTIONS);
                 switch (optionSelection) {
-                    case "3" -> size = Size.SMALL;
+                    case "1" -> size = Size.SMALL;
                     case "2" -> size = Size.MEDIUM;
-                    case "1" -> size = Size.LARGE;
+                    case "3" -> size = Size.LARGE;
                     case "0" -> name = "";
                     default -> {
                         break;
@@ -64,12 +68,12 @@ public class OrderScreen {
         confirmItem(drink);
     }
 
-    public void addGarlicKnots () {
+    private void addGarlicKnots () {
         GarlicKnot garlicKnot = new GarlicKnot();
         confirmItem(garlicKnot);
     }
 
-    public void addPizza () {
+    private void addPizza () {
         Util.screen = 1;
         boolean pizza = false;
         int numOptionSelection = 0;
@@ -109,7 +113,7 @@ public class OrderScreen {
         confirmItem(newPizza);
     }
 
-    public String pizzaSaucePrompt (String sauce) {
+    private String pizzaSaucePrompt (String sauce) {
         String optionSelection = Util.userPrompt(Messages.SAUCE_SCREEN_OPTIONS);
         switch (optionSelection) {
             case "1" -> sauce = "Marinara";
@@ -133,7 +137,7 @@ public class OrderScreen {
         return sauce;
     }
 
-    public Size pizzaSizePrompt (Size size) {
+    private Size pizzaSizePrompt (Size size) {
         String optionSelection = Util.userPrompt(Messages.PIZZA_SIZE_SCREEN_OPTIONS);
         switch (optionSelection) {
             case "1" -> size = Size.SMALL;
@@ -153,7 +157,7 @@ public class OrderScreen {
         return size;
     }
 
-    public String crustPrompt (String crust) {
+    private String crustPrompt (String crust) {
         String optionSelection = Util.userPrompt(Messages.PIZZA_CRUST_SCREEN_OPTIONS);
         switch (optionSelection) {
             case "1" -> crust = "Thin";
@@ -174,7 +178,7 @@ public class OrderScreen {
         return crust;
     }
 
-    public ArrayList<Topping> addTopping (ArrayList<Topping> toppings, Topping topping) {
+    private ArrayList<Topping> addTopping (ArrayList<Topping> toppings, Topping topping) {
         int numOptionSelection = -1;
         numOptionSelection = Util.userPromptInt(Messages.TOPPING_SCREEN_OPTIONS(topping.getOptions()));
         if (numOptionSelection == 0) {
