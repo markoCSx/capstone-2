@@ -87,10 +87,10 @@ public class Messages {
             1) Change size
             2) Change crust
             3) Change sauce
-            4) Add/Remove meat toppings
-            5) Add/Remove cheese toppings
+            4) Add/Remove meat
+            5) Add/Remove cheese
             6) Add/Remove regular toppings
-            7) Add/Remove sides
+            7) Add/Remove seasoning
             8) Confirm Pizza
             0) Cancel Pizza
             """;

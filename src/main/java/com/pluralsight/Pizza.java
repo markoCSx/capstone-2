@@ -81,7 +81,7 @@ public class Pizza extends Item{
         for (Topping currentTopping : toppings) {
             if (currentTopping instanceof Side) {
                 if (counter == 0) {
-                    pizza += String.format("\n%10s Topping(s)", currentTopping);
+                    pizza += String.format("\n%10s", "Seasoning(s)");
                     counter ++;
                 }
                 pizza += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));

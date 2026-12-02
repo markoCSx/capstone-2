@@ -32,16 +32,20 @@ public class OrderScreen {
 
     private void removeItem() {
        ArrayList<Integer> indexes = cart.getItems();
-       if (indexes.isEmpty()) {
-           System.err.println("Empty Cart");
-           Util.userPrompt("Enter to continue");
-           return;
-       }
-       int optionSelection = Util.userPromptInt(Messages.REMOVE_ITEM);
-       if (optionSelection == 0) {
-           return;
-       }
-       cart.removeItem(indexes.get(optionSelection - 1));
+        int optionSelection = -1;
+        if (indexes.isEmpty()) {
+            Util.userPrompt(Messages.EMPTY_CART);
+            return;
+        }
+        optionSelection = Util.userPromptInt(Messages.REMOVE_ITEM);
+        try {
+            if (optionSelection == 0 || optionSelection == -1) {
+                return;
+            }
+            cart.removeItem(indexes.get(optionSelection - 1));
+        } catch (IndexOutOfBoundsException e) {
+            System.err.println("Invalid Entry Try Again");
+        }
     }
 
     private String checkOut() {
@@ -139,15 +143,15 @@ public class OrderScreen {
                     pizza = confirmItem(newPizza);
                 }
                 case "0" -> {
-
-                    return;
+                    break;
                 }
                 default -> {
                     System.err.println("Invalid Entry Please Try Again");
                     break;
                 }
             }
-        } while (!pizza);
+        } while (!pizza && !optionSelection.equals("0"));
+        Topping.resetToppingLists();
 
     }
 
@@ -222,7 +226,7 @@ public class OrderScreen {
     private ArrayList<Topping> addTopping (ArrayList<Topping> toppings, Topping topping) {
         int numOptionSelection = -1;
         numOptionSelection = Util.userPromptInt(Messages.TOPPING_SCREEN_OPTIONS(topping.getOptions()));
-        if (numOptionSelection == 0) {
+        if (numOptionSelection == 0 || numOptionSelection == -1) {
             return toppings;
         }
         try {

@@ -1,13 +1,47 @@
 package com.pluralsight;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Topping{
     private String name;
     private boolean extra;
 
-    public  Topping() {}
+    //region Topping Lists
+    public static List<String> meatsList = List.of("Pepperoni",
+            "Sausage",
+            "Ham",
+            "Bacon",
+            "Chicken",
+            "Meatball");
+    public static List<String> meats = new ArrayList<>(meatsList);
+    public static List<String> cheesesList = List.of("Mozzarella",
+            "Parmesan",
+            "Ricotta",
+            "Goat Cheese",
+            "Feta");
+    public static List<String> cheeses = new ArrayList<>(cheesesList);
+    public static List<String> regularList = List.of("Onions",
+            "Mushrooms",
+            "Bell peppers",
+            "Olives",
+            "Tomatoes",
+            "Spinach",
+            "Basil",
+            "Pineapple",
+            "Anchovies");
+    public static List<String> regular = new ArrayList<>(regularList);
+    public static List<String> sideList = List.of("Red Pepper",
+            "Parmesan");
+    public static List<String> side = new ArrayList<>(sideList);
+    //endregion
+
+    public static void resetToppingLists(){
+        meats = new ArrayList<>(meatsList);
+        cheeses = new ArrayList<>(cheesesList);
+        side = new ArrayList<>(sideList);
+    }
 
     public abstract List<String> getOptions ();
 

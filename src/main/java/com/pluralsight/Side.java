@@ -6,11 +6,8 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class Side extends Topping{
-    public static List<String> sideList = List.of("Red Pepper",
-            "Parmesan");
 
-    public static List<String> side = new ArrayList<>(sideList);
-
+    @Override
     public boolean replaceTopping(String topping) {
         int index = side.indexOf(topping);
         if (topping.contains("Remove")) {
@@ -57,6 +54,4 @@ public class Side extends Topping{
         }
         return cost;
     }
-
-
 }

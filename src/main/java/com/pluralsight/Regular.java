@@ -6,21 +6,8 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class Regular extends Topping{
-    public static List<String> regularList = List.of("Onions",
-            "Mushrooms",
-            "Bell peppers",
-            "Olives",
-            "Tomatoes",
-            "Spinach",
-            "Basil",
-            "Pineapple",
-            "Anchovies");
 
-    public static List<String> regular = new ArrayList<>(regularList);
-
-    public Regular() {
-    }
-
+    @Override
     public boolean replaceTopping(String topping) {
         int index = regular.indexOf(topping);
         if (topping.contains("Remove")) {

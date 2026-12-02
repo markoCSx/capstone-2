@@ -6,14 +6,8 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class Cheese extends Topping {
-    public static List<String> cheesesList = List.of("Mozzarella",
-            "Parmesan",
-            "Ricotta",
-            "Goat Cheese",
-            "Feta");
 
-    public static List<String> cheeses = new ArrayList<>(cheesesList);
-
+    @Override
     public boolean replaceTopping(String topping) {
         int index = cheeses.indexOf(topping);
         if (topping.contains("Remove")) {

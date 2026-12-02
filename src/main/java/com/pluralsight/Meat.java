@@ -6,14 +6,6 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class Meat extends Topping{
-    public static List<String> meatsList = List.of("Pepperoni",
-            "Sausage",
-            "Ham",
-            "Bacon",
-            "Chicken",
-            "Meatball");
-
-    public static List<String> meats = new ArrayList<>(meatsList);
 
     @Override
     public boolean replaceTopping(String topping) {
