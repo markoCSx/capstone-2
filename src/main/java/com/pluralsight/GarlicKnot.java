@@ -16,6 +16,6 @@ public class GarlicKnot extends Item{
 
     @Override
     public String toString() {
-        return "(" + this.amount + ") " + super.getName() + " " + getCost();
+        return "(" + this.amount + ") " + super.getName() + String.format("%24s ", getCost());
     }
 }
