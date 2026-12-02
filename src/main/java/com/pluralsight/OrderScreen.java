@@ -95,10 +95,10 @@ public class OrderScreen {
                 case "1" -> size = pizzaSizePrompt(size);
                 case "2" -> crust = crustPrompt(crust);
                 case "3" -> sauce = pizzaSaucePrompt(sauce);
-                case "4" -> toppings = userPromptTopping(toppings, new Meat());
-                case "5" -> toppings = userPromptTopping(toppings, new Cheese());
-                case "6" -> toppings = userPromptTopping(toppings, new Regular());
-                case "7" -> toppings = userPromptTopping(toppings, new Side());
+                case "4" -> toppings = addTopping(toppings, new Meat());
+                case "5" -> toppings = addTopping(toppings, new Cheese());
+                case "6" -> toppings = addTopping(toppings, new Regular());
+                case "7" -> toppings = addTopping(toppings, new Side());
                 case "8" -> pizza = true;
                 case "0" -> {
                     return;
@@ -172,25 +172,6 @@ public class OrderScreen {
             Util.screen ++;
         }
         return crust;
-    }
-
-    public ArrayList<Topping> userPromptTopping (ArrayList<Topping> toppings,Topping topping) {
-        String optionSelection = "";
-        optionSelection = Util.userPrompt(Messages.USER_PROMPT_TOPPING_OPTIONS(topping));
-        switch (optionSelection) {
-            case "y" -> {
-                toppings = addTopping(toppings, topping);
-            }
-            case "n" -> Util.screen ++;
-            case "0" -> {
-                Util.screen --;
-                return toppings;
-            }
-            default -> {
-                return toppings;
-            }
-        }
-        return toppings;
     }
 
     public ArrayList<Topping> addTopping (ArrayList<Topping> toppings, Topping topping) {

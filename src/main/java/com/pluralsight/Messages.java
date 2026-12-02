@@ -50,7 +50,7 @@ public class Messages {
             1) Small
             2) Medium
             3) Large
-            0) Cancel Pizza
+            0) Go back
             """;
 
     public static String PIZZA_CRUST_SCREEN_OPTIONS = """
@@ -59,7 +59,7 @@ public class Messages {
             2) Regular
             3) Thick
             4) Cauliflower
-            0) Change Pizza Size
+            0) Go back
             """;
 
     public static String EXTRA_SCREEN_OPTIONS = """
@@ -89,7 +89,7 @@ public class Messages {
             5) Buffalo
             6) Olive Oil
             7) No Sauce
-            0) Change Crust
+            0) Go back
             """;
 
     public static String USER_PROMPT_TOPPING_OPTIONS(Topping topping) {

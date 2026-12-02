@@ -6,8 +6,6 @@ import java.util.Scanner;
 public abstract class Util{
     public static Scanner scanner = new Scanner(System.in);
     public static int screen = 1;
-    public Topping topping;
-    public String optionSelect;
 
     public static String userPrompt (String message) {
         String userText;
