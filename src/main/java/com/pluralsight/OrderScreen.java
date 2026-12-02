@@ -30,10 +30,10 @@ public class OrderScreen {
         if (cart.isEmpty()) {
             Util.userPrompt(Messages.EMPTY_CART);
         } else {
-            cart.getBill();
+            System.out.println(cart.getBill());
             optionSelection = Util.userPromptExtra(Messages.CONFIRM_PURCHASE);
             if (optionSelection == 1) {
-                //print receipt
+                ReceiptWriter.writeReceipt(cart);
                 return "0";
             }
         }

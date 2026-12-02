@@ -21,27 +21,29 @@ public class Order {
         return false;
     }
 
-    public void getBill () {
+    public String getBill () {
         BigDecimal bill = BigDecimal.ZERO;
+        String receipt = "";
         for (Item item : cart) {
             if (item instanceof Pizza) {
-                System.out.println(item);
+                receipt += item + "\n";
                 bill = bill.add(item.getCost());
             }
         }
         for (Item item : cart) {
             if (item instanceof Drink) {
-                System.out.println(item);
+                receipt += item + "\n";
                 bill = bill.add(item.getCost());
             }
         }
         for (Item item : cart) {
             if (item instanceof GarlicKnot) {
-                System.out.println(item);
+                receipt += item + "\n";
                 bill = bill.add(item.getCost());
             }
         }
-        System.out.println("Total $" + bill);
+        receipt += "Total $" + bill;
+        return receipt;
     }
 
 }
