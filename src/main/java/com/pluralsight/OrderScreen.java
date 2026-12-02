@@ -99,9 +99,7 @@ public class OrderScreen {
                 case "4" -> toppings = userPromptTopping(toppings, new Meat());
                 case "5" -> toppings = userPromptTopping(toppings, new Cheese());
                 case "6" -> toppings = userPromptTopping(toppings, new Regular());
-                case "7" -> {
-                    return;
-                }
+                case "7" -> toppings = userPromptTopping(toppings, new Side());
                 case "8" -> {
                     return;
                 }
