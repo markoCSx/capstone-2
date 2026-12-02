@@ -1,8 +1,6 @@
 package com.pluralsight;
 
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 
 public class OrderScreen {
     private Order cart;
@@ -76,6 +74,7 @@ public class OrderScreen {
         boolean pizza = false;
         int numOptionSelection = 0;
         String optionSelection = "";
+        String name = "Pizza";
         Size size = Size.DEFAULT;
         String crust = "";
         ArrayList<Topping> toppings = new ArrayList<>();
@@ -100,14 +99,14 @@ public class OrderScreen {
                 case "5" -> toppings = userPromptTopping(toppings, new Cheese());
                 case "6" -> toppings = userPromptTopping(toppings, new Regular());
                 case "7" -> toppings = userPromptTopping(toppings, new Side());
-                case "8" -> {
-                    return;
-                }
+                case "8" -> pizza = true;
                 case "0" -> {
                     return;
                 }
             }
         } while (!pizza);
+        Pizza newPizza = new Pizza(name, size, crust, toppings, sauce);
+        confirmItem(newPizza);
     }
 
     public String pizzaSaucePrompt (String sauce) {
