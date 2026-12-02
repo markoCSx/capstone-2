@@ -72,34 +72,67 @@ public class OrderScreen {
     }
 
     public void addPizza () {
+        Util.screen = 1;
         boolean pizza = false;
         int numOptionSelection = 0;
         String optionSelection = "";
         Size size = Size.DEFAULT;
         String crust = "";
         ArrayList<Topping> toppings = new ArrayList<>();
-        String sauce;
-        do {
+        String sauce = "";
+        while (sauce.isEmpty()) {
             switch (Util.screen) {
                 case 1 -> size = pizzaSizePrompt(size);
                 case 2 -> crust = crustPrompt(crust);
-                case 3 ->
-//                case 3 -> toppings = userPromptTopping(toppings, new Meat());
-//                case 4 -> toppings = userPromptTopping(toppings, new Cheese());
-//                case 5 -> toppings = userPromptTopping(toppings, new Regular());
+                case 3 -> sauce = pizzaSaucePrompt(sauce);
+                case 0 -> {
+                    return;
+                }
             }
+        }
+        do {
             optionSelection = Util.userPrompt(Messages.PIZZA_SCREEN_OPTIONS);
             switch (optionSelection) {
                 case "1" -> size = pizzaSizePrompt(size);
                 case "2" -> crust = crustPrompt(crust);
-                case "3" ->
+                case "3" -> sauce = pizzaSaucePrompt(sauce);
                 case "4" -> toppings = userPromptTopping(toppings, new Meat());
                 case "5" -> toppings = userPromptTopping(toppings, new Cheese());
                 case "6" -> toppings = userPromptTopping(toppings, new Regular());
-                case "7" ->
+                case "7" -> {
+                    return;
+                }
+                case "8" -> {
+                    return;
+                }
+                case "0" -> {
+                    return;
+                }
             }
-            pizza = true;
-        } while (pizza);
+        } while (!pizza);
+    }
+
+    public String pizzaSaucePrompt (String sauce) {
+        String optionSelection = Util.userPrompt(Messages.SAUCE_SCREEN_OPTIONS);
+        switch (optionSelection) {
+            case "1" -> sauce = "Marinara";
+            case "2" -> sauce = "Alfredo";
+            case "3" -> sauce = "Pesto";
+            case "4" -> sauce = "BBQ";
+            case "5" -> sauce = "Buffalo";
+            case "6" -> sauce = "Olive Oil";
+            case "0" -> {
+                Util.screen --;
+                return sauce;
+            }
+            default -> {
+                break;
+            }
+        }
+        if (!sauce.isEmpty()) {
+            Util.screen ++;
+        }
+        return sauce;
     }
 
     public Size pizzaSizePrompt (Size size) {
@@ -109,6 +142,7 @@ public class OrderScreen {
             case "2" -> size = Size.MEDIUM;
             case "3" -> size = Size.LARGE;
             case "0" -> {
+                Util.screen --;
                 return size;
             }
             default -> {

@@ -76,6 +76,8 @@ public class Messages {
             5) Add/Remove cheese toppings
             6) Add/Remove regular toppings
             7) Add/Remove sides
+            8) Confirm Pizza
+            0) Cancel Pizza
             """;
 
     public static String SAUCE_SCREEN_OPTIONS = """
