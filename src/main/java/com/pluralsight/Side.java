@@ -19,7 +19,7 @@ public class Side extends Topping{
 
     @Override
     public BigDecimal getCost(String pizzaDiameter) {
-        BigDecimal cost = BigDecimal.ZERO;
+        BigDecimal cost = new BigDecimal("0.00");
         switch (pizzaDiameter) {
             case "8\"" -> {
                 cost = cost.add(BigDecimal.ZERO);

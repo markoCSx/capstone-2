@@ -106,7 +106,6 @@ public class OrderScreen {
             }
         } while (!pizza);
         Pizza newPizza = new Pizza(name, size, crust, toppings, sauce);
-        System.out.println(newPizza.getCost());
         confirmItem(newPizza);
     }
 

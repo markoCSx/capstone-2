@@ -23,14 +23,20 @@ public class Pizza extends Item{
         this.sauce = sauce;
     }
 
-    @Override
-    public BigDecimal getCost() {
+    public BigDecimal pizzaSizeCost() {
         BigDecimal totalCost = BigDecimal.ZERO;
         switch (pizzaDiameter) {
             case "8\"" -> totalCost = totalCost.add(new BigDecimal("8.50"));
             case "12\"" -> totalCost = totalCost.add(new BigDecimal("12.00"));
             case "16\"" -> totalCost = totalCost.add(new BigDecimal("16.50"));
         }
+        return totalCost;
+    }
+
+    @Override
+    public BigDecimal getCost() {
+        BigDecimal totalCost = BigDecimal.ZERO;
+        totalCost = totalCost.add(pizzaSizeCost());
         for (Topping currentTopping : toppings) {
             totalCost = totalCost.add(currentTopping.getCost(this.pizzaDiameter));
         }
@@ -41,14 +47,14 @@ public class Pizza extends Item{
     public String toString() {
         int counter = 0;
         String pizzaFormat = String.format("%s %s %s %s",this.pizzaDiameter, this.crust, this.sauce, super.getName());
-        String pizza = String.format("%-40s %s", pizzaFormat, getCost());
+        String pizza = String.format("%-40s %s", pizzaFormat, pizzaSizeCost());
         for (Topping currentTopping : toppings) {
             if (currentTopping instanceof Meat) {
                 if (counter == 0) {
                     pizza += String.format("\n%10s Topping(s)", currentTopping);
                     counter ++;
                 }
-                pizza += String.format("\n%20s %20s", currentTopping.getName(), currentTopping.getCost(this.pizzaDiameter));
+                pizza += String.format("\n%20s %20s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
             }
         }
         counter = 0;
@@ -58,7 +64,7 @@ public class Pizza extends Item{
                     pizza += String.format("\n%10s Topping(s)", currentTopping);
                     counter ++;
                 }
-                pizza += String.format("\n%20s %20s", currentTopping.getName(), currentTopping.getCost(this.pizzaDiameter));
+                pizza += String.format("\n%20s %20s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
             }
         }
         counter = 0;
@@ -68,7 +74,7 @@ public class Pizza extends Item{
                     pizza += String.format("\n%10s Topping(s)", currentTopping);
                     counter ++;
                 }
-                pizza += String.format("\n%20s %20s", currentTopping.getName(), currentTopping.getCost(this.pizzaDiameter));
+                pizza += String.format("\n%20s %20s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
             }
         }
         counter = 0;
@@ -78,10 +84,10 @@ public class Pizza extends Item{
                     pizza += String.format("\n%10s Topping(s)", currentTopping);
                     counter ++;
                 }
-                pizza += String.format("\n%20s %20s", currentTopping.getName(), currentTopping.getCost(this.pizzaDiameter));
+                pizza += String.format("\n%20s %20s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
             }
         }
-        pizza +=  String.format("\n%40s %s", "TOTAL $", getCost());
+        pizza +=  String.format("\n%41s%s", " ", getCost());
         return pizza;
     }
 }
