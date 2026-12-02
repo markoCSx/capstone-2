@@ -16,12 +16,14 @@ public class Meat extends Topping{
     public static List<String> meats = new ArrayList<>(meatsList);
 
     @Override
-    public void replaceTopping(String topping) {
+    public boolean replaceTopping(String topping) {
         int index = meats.indexOf(topping);
         if (topping.contains("Remove")) {
             meats.set(index, meatsList.get(index));
+            return true;
         } else {
             meats.set(index, "Remove " + meatsList.get(index));
+            return false;
         }
     }
 

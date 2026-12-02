@@ -11,12 +11,14 @@ public class Side extends Topping{
 
     public static List<String> side = new ArrayList<>(sideList);
 
-    public void replaceTopping(String topping) {
+    public boolean replaceTopping(String topping) {
         int index = side.indexOf(topping);
         if (topping.contains("Remove")) {
             side.set(index, sideList.get(index));
+            return true;
         } else {
             side.set(index, "Remove " + sideList.get(index));
+            return false;
         }
     }
 

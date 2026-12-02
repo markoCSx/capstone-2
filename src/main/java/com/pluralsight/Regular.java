@@ -21,12 +21,14 @@ public class Regular extends Topping{
     public Regular() {
     }
 
-    public void replaceTopping(String topping) {
+    public boolean replaceTopping(String topping) {
         int index = regular.indexOf(topping);
         if (topping.contains("Remove")) {
             regular.set(index, regularList.get(index));
+            return true;
         } else {
             regular.set(index, "Remove " + regularList.get(index));
+            return false;
         }
     }
 

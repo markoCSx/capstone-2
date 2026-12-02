@@ -113,14 +113,16 @@ public class OrderScreen {
                 case "5" -> toppings = addTopping(toppings, new Cheese());
                 case "6" -> toppings = addTopping(toppings, new Regular());
                 case "7" -> toppings = addTopping(toppings, new Side());
-                case "8" -> pizza = true;
+                case "8" -> {
+                    Pizza newPizza = new Pizza(name, size, crust, toppings, sauce);
+                    pizza = confirmItem(newPizza);
+                }
                 case "0" -> {
                     return;
                 }
             }
         } while (!pizza);
-        Pizza newPizza = new Pizza(name, size, crust, toppings, sauce);
-        confirmItem(newPizza);
+
     }
 
     private String pizzaSaucePrompt (String sauce) {
@@ -196,10 +198,12 @@ public class OrderScreen {
         }
         try {
             topping.setName(topping.getOptions().get(numOptionSelection - 1));
+            if (topping.replaceTopping(topping.getName())) {
+                return removeTopping(toppings, topping.getName());
+            }
             if (!(topping instanceof Regular) && !(topping instanceof Side)) {
                 topping.setExtra(Util.userPromptExtra(Messages.EXTRA_SCREEN_OPTIONS));
             }
-            topping.replaceTopping(topping.getName());
         } catch (Exception e) {
             System.err.println("Invalid Entry");
             return toppings;
@@ -208,14 +212,25 @@ public class OrderScreen {
         return toppings;
     }
 
-    public void confirmItem (Item item) {
+    private ArrayList<Topping> removeTopping(ArrayList<Topping> toppings, String name) {
+        for (Topping currentTopping : toppings) {
+            if (currentTopping.getName().equals(name)) {
+                toppings.remove(currentTopping);
+                return toppings;
+            }
+        }
+        return toppings;
+    }
+
+    public boolean confirmItem (Item item) {
         String optionSelection = "";
         do {
             optionSelection = Util.userPrompt(Messages.CONFIRM_ITEM(item));
             if (optionSelection.equalsIgnoreCase("y")) {
                 cart.addItem(item);
+                return true;
             }
         } while (!optionSelection.equalsIgnoreCase("y") && !optionSelection.equalsIgnoreCase("n"));
-
+        return false;
     }
 }

@@ -14,12 +14,14 @@ public class Cheese extends Topping {
 
     public static List<String> cheeses = new ArrayList<>(cheesesList);
 
-    public void replaceTopping(String topping) {
+    public boolean replaceTopping(String topping) {
         int index = cheeses.indexOf(topping);
         if (topping.contains("Remove")) {
             cheeses.set(index, cheesesList.get(index));
+            return true;
         } else {
             cheeses.set(index, "Remove " + cheesesList.get(index));
+            return false;
         }
     }
 
