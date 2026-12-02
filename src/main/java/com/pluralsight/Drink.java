@@ -22,6 +22,6 @@ public class Drink extends Item{
 
     @Override
     public String toString() {
-        return String.format("%s", size).charAt(0) + " " + getName() + " "  + getCost();
+        return "(" + String.format("%s", size).charAt(0) + ") " + getName() + " "  + getCost();
     }
 }

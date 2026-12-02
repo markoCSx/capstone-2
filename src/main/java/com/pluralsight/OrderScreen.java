@@ -17,8 +17,7 @@ public class OrderScreen {
                 case "1" -> addPizza();
                 case "2" -> addDrink();
                 case "3" -> addGarlicKnots();
-                case "4" -> {
-                }
+                case "4" -> optionSelect = checkOut();
                 default -> {
                     break;
                 }
@@ -26,8 +25,19 @@ public class OrderScreen {
         } while (!optionSelect.equals("0"));
     }
 
-    private void checkOut() {
-
+    private String checkOut() {
+        int optionSelection = -1;
+        if (cart.isEmpty()) {
+            Util.userPrompt(Messages.EMPTY_CART);
+        } else {
+            cart.getBill();
+            optionSelection = Util.userPromptExtra(Messages.CONFIRM_PURCHASE);
+            if (optionSelection == 1) {
+                //print receipt
+                return "0";
+            }
+        }
+        return "1";
     }
 
     private void addDrink () {

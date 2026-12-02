@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Order {
@@ -13,10 +14,34 @@ public class Order {
         cart.add(item);
     }
 
-    public void getBill () {
-        for (Item item : cart) {
-            System.out.println(item);
+    public boolean isEmpty() {
+        if (cart.isEmpty()) {
+            return true;
         }
+        return false;
+    }
+
+    public void getBill () {
+        BigDecimal bill = BigDecimal.ZERO;
+        for (Item item : cart) {
+            if (item instanceof Pizza) {
+                System.out.println(item);
+                bill = bill.add(item.getCost());
+            }
+        }
+        for (Item item : cart) {
+            if (item instanceof Drink) {
+                System.out.println(item);
+                bill = bill.add(item.getCost());
+            }
+        }
+        for (Item item : cart) {
+            if (item instanceof GarlicKnot) {
+                System.out.println(item);
+                bill = bill.add(item.getCost());
+            }
+        }
+        System.out.println("Total $" + bill);
     }
 
 }

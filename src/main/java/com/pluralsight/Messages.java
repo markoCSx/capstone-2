@@ -45,6 +45,15 @@ public class Messages {
         return "Add to cart\n" + item + "\n(Y/N)";
     }
 
+    public static String EMPTY_CART = """
+            Cart is empty
+            (Enter to continue)
+            """;
+
+    public static String CONFIRM_PURCHASE = """
+            Confirm Purchase (Y/N)
+            """;
+
     public static String PIZZA_SIZE_SCREEN_OPTIONS = """
             Select a size
             1) Small

@@ -46,7 +46,7 @@ public class Pizza extends Item{
     @Override
     public String toString() {
         int counter = 0;
-        String pizzaFormat = String.format("%s %s %s %s",this.pizzaDiameter, this.crust, this.sauce, super.getName());
+        String pizzaFormat = String.format("(%s) %s %s %s",this.pizzaDiameter, this.crust, this.sauce, super.getName());
         String pizza = String.format("%-40s %s", pizzaFormat, getCost());
         for (Topping currentTopping : toppings) {
             if (currentTopping instanceof Meat) {
