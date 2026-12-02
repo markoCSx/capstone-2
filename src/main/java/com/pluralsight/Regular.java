@@ -28,7 +28,28 @@ public class Regular extends Topping{
     }
 
     @Override
-    public BigDecimal getCost() {
-        return null;
+    public BigDecimal getCost(String pizzaDiameter) {
+        BigDecimal cost = BigDecimal.ZERO;
+        switch (pizzaDiameter) {
+            case "8\"" -> {
+                cost = cost.add(BigDecimal.ZERO);
+                if (super.getExtra()) {
+                    cost = cost.add(BigDecimal.ZERO);
+                }
+            }
+            case "12\"" -> {
+                cost = cost.add(BigDecimal.ZERO);
+                if (super.getExtra()) {
+                    cost = cost.add(BigDecimal.ZERO);
+                }
+            }
+            case "16\"" -> {
+                cost = cost.add(BigDecimal.ZERO);
+                if (super.getExtra()) {
+                    cost = cost.add(BigDecimal.ZERO);
+                }
+            }
+        }
+        return cost;
     }
 }

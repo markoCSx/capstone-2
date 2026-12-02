@@ -1,8 +1,9 @@
 package com.pluralsight;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
-public abstract class Util {
+public abstract class Util{
     public static Scanner scanner = new Scanner(System.in);
     public static int screen = 1;
     public Topping topping;

@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Pizza extends Item{
-    int pizzaDiameter;
+    String pizzaDiameter;
     String crust;
     ArrayList<Topping> toppings;
     String sauce;
@@ -12,11 +12,11 @@ public class Pizza extends Item{
     public Pizza(String name, Size size, String crust, ArrayList<Topping> toppings, String sauce) {
         super(name);
         if (size == Size.SMALL) {
-            this.pizzaDiameter = 8;
+            this.pizzaDiameter = "8\"";
         } else if (size == Size.MEDIUM) {
-            this.pizzaDiameter = 12;
+            this.pizzaDiameter = "12\"";
         } else {
-            this.pizzaDiameter = 16;
+            this.pizzaDiameter = "16\"";
         }
         this.crust = crust;
         this.toppings = toppings;
@@ -26,48 +26,62 @@ public class Pizza extends Item{
     @Override
     public BigDecimal getCost() {
         BigDecimal totalCost = BigDecimal.ZERO;
-        BigDecimal meatCost = BigDecimal.ZERO;
-        BigDecimal cheeseCost = BigDecimal.ZERO;
-        BigDecimal extraMeat = BigDecimal.ZERO;
-        BigDecimal extraCheese = BigDecimal.ZERO;
-        if (pizzaDiameter == 8) {
-            totalCost = totalCost.add(new BigDecimal("8.50"));
-            meatCost = new BigDecimal("1.00");
-            cheeseCost = new BigDecimal("0.75");
-            extraMeat = new BigDecimal("0.50");
-            extraCheese = new BigDecimal("0.30");
-        } else if (pizzaDiameter == 12) {
-            totalCost = totalCost.add(new BigDecimal("12.00"));
-            meatCost = new BigDecimal("2.00");
-            cheeseCost = new BigDecimal("1.50");
-            extraMeat = new BigDecimal("1.00");
-            extraCheese = new BigDecimal("0.60");
-        } else {
-            totalCost = totalCost.add(new BigDecimal("16.50"));
-            meatCost = new BigDecimal("3.00");
-            cheeseCost = new BigDecimal("2.25");
-            extraMeat = new BigDecimal("1.50");
-            extraCheese = new BigDecimal("0.90");
+        switch (pizzaDiameter) {
+            case "8\"" -> totalCost = totalCost.add(new BigDecimal("8.50"));
+            case "12\"" -> totalCost = totalCost.add(new BigDecimal("12.00"));
+            case "16\"" -> totalCost = totalCost.add(new BigDecimal("16.50"));
         }
         for (Topping currentTopping : toppings) {
-            if (currentTopping.toString().equals("Meat")) {
-                totalCost = totalCost.add(meatCost);
-                if (currentTopping.getExtra()) {
-                    totalCost = totalCost.add(extraMeat);
-                }
-            }
-            if (currentTopping.toString().equals("Cheese")) {
-                totalCost = totalCost.add(cheeseCost);
-                if (currentTopping.getExtra()) {
-                    totalCost = totalCost.add(extraCheese);
-                }
-            }
+            totalCost = totalCost.add(currentTopping.getCost(this.pizzaDiameter));
         }
         return totalCost;
     }
 
     @Override
     public String toString() {
-        return "Pizza";
+        int counter = 0;
+        String pizzaFormat = String.format("%s %s %s %s",this.pizzaDiameter, this.crust, this.sauce, super.getName());
+        String pizza = String.format("%-40s %s", pizzaFormat, getCost());
+        for (Topping currentTopping : toppings) {
+            if (currentTopping instanceof Meat) {
+                if (counter == 0) {
+                    pizza += String.format("\n%10s Topping(s)", currentTopping);
+                    counter ++;
+                }
+                pizza += String.format("\n%20s %20s", currentTopping.getName(), currentTopping.getCost(this.pizzaDiameter));
+            }
+        }
+        counter = 0;
+        for (Topping currentTopping : toppings) {
+            if (currentTopping instanceof Cheese) {
+                if (counter == 0) {
+                    pizza += String.format("\n%10s Topping(s)", currentTopping);
+                    counter ++;
+                }
+                pizza += String.format("\n%20s %20s", currentTopping.getName(), currentTopping.getCost(this.pizzaDiameter));
+            }
+        }
+        counter = 0;
+        for (Topping currentTopping : toppings) {
+            if (currentTopping instanceof Regular) {
+                if (counter == 0) {
+                    pizza += String.format("\n%10s Topping(s)", currentTopping);
+                    counter ++;
+                }
+                pizza += String.format("\n%20s %20s", currentTopping.getName(), currentTopping.getCost(this.pizzaDiameter));
+            }
+        }
+        counter = 0;
+        for (Topping currentTopping : toppings) {
+            if (currentTopping instanceof Side) {
+                if (counter == 0) {
+                    pizza += String.format("\n%10s Topping(s)", currentTopping);
+                    counter ++;
+                }
+                pizza += String.format("\n%20s %20s", currentTopping.getName(), currentTopping.getCost(this.pizzaDiameter));
+            }
+        }
+        pizza +=  String.format("\n%40s %s", "TOTAL $", getCost());
+        return pizza;
     }
 }

@@ -22,7 +22,7 @@ public abstract class Topping{
     @Override
     public abstract String toString();
 
-    public abstract BigDecimal getCost();
+    public abstract BigDecimal getCost(String pizzaDiameter);
 
     public void setName(String name) {
         this.name = name;
@@ -33,4 +33,5 @@ public abstract class Topping{
             this.extra = true;
         }
     }
+
 }

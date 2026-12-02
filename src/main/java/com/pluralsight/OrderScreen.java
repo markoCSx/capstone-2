@@ -106,6 +106,7 @@ public class OrderScreen {
             }
         } while (!pizza);
         Pizza newPizza = new Pizza(name, size, crust, toppings, sauce);
+        System.out.println(newPizza.getCost());
         confirmItem(newPizza);
     }
 
@@ -201,7 +202,7 @@ public class OrderScreen {
         }
         try {
             topping.setName(topping.getOptions().get(numOptionSelection - 1));
-            if (topping instanceof Regular) {
+            if (!(topping instanceof Regular) && !(topping instanceof Side)) {
                 topping.setExtra(Util.userPromptExtra(Messages.EXTRA_SCREEN_OPTIONS));
             }
         } catch (Exception e) {

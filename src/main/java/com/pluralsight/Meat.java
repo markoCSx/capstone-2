@@ -11,7 +11,6 @@ public class Meat extends Topping{
             "Chicken",
             "Meatball");
 
-
     @Override
     public List<String> getOptions() {
         return meats;
@@ -23,7 +22,28 @@ public class Meat extends Topping{
     }
 
     @Override
-    public BigDecimal getCost() {
-        return null;
+    public BigDecimal getCost(String pizzaDiameter) {
+        BigDecimal cost = BigDecimal.ZERO;
+        switch (pizzaDiameter) {
+            case "8\"" -> {
+                cost = cost.add(new BigDecimal("1.00"));
+                if (super.getExtra()) {
+                    cost = cost.add(new BigDecimal("0.50"));
+                }
+            }
+            case "12\"" -> {
+                cost = cost.add(new BigDecimal("2.00"));
+                if (super.getExtra()) {
+                    cost = cost.add(new BigDecimal("1.00"));
+                }
+            }
+            case "16\"" -> {
+                cost = cost.add(new BigDecimal("3.00"));
+                if (super.getExtra()) {
+                    cost = cost.add(new BigDecimal("1.50"));
+                }
+            }
+        }
+        return cost;
     }
 }

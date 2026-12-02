@@ -22,7 +22,28 @@ public class Cheese extends Topping {
     }
 
     @Override
-    public BigDecimal getCost() {
-        return null;
+    public BigDecimal getCost(String pizzaDiameter) {
+        BigDecimal cost = BigDecimal.ZERO;
+        switch (pizzaDiameter) {
+            case "8\"" -> {
+                cost = cost.add(new BigDecimal("0.75"));
+                if (super.getExtra()) {
+                    cost = cost.add(new BigDecimal("0.30"));
+                }
+            }
+            case "12\"" -> {
+                cost = cost.add(new BigDecimal("1.50"));
+                if (super.getExtra()) {
+                    cost = cost.add(new BigDecimal("0.60"));
+                }
+            }
+            case "16\"" -> {
+                cost = cost.add(new BigDecimal("2.25"));
+                if (super.getExtra()) {
+                    cost = cost.add(new BigDecimal("0.90"));
+                }
+            }
+        }
+        return cost;
     }
 }
