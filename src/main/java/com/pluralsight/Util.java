@@ -29,15 +29,20 @@ public abstract class Util {
 
     public static int userPromptExtra (String message) {
         String userText;
-        System.out.println(message);
-        userText = scanner.nextLine();
-        if (userText.equalsIgnoreCase("y")) {
-            return 1;
-        }
-        if (userText.equalsIgnoreCase("n")) {
-            return 0;
-        }
-        System.err.println("Invalid Entry");
-        return -1;
+        int extra = -1;
+        do {
+            System.out.println(message);
+            userText = scanner.nextLine();
+            if (userText.equalsIgnoreCase("y")) {
+                extra = 1;
+            }
+            if (userText.equalsIgnoreCase("n")) {
+                extra = 0;
+            }
+            if (extra == -1) {
+                System.err.println("Invalid Entry");
+            }
+        } while (extra == -1);
+        return extra;
     }
 }

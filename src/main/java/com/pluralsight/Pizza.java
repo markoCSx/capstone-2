@@ -68,6 +68,6 @@ public class Pizza extends Item{
 
     @Override
     public String toString() {
-        return "";
+        return "Pizza";
     }
 }

@@ -118,6 +118,7 @@ public class OrderScreen {
             case "4" -> sauce = "BBQ";
             case "5" -> sauce = "Buffalo";
             case "6" -> sauce = "Olive Oil";
+            case "7" -> sauce = "No Sauce";
             case "0" -> {
                 Util.screen --;
                 return sauce;
@@ -194,18 +195,14 @@ public class OrderScreen {
 
     public ArrayList<Topping> addTopping (ArrayList<Topping> toppings, Topping topping) {
         int numOptionSelection = -1;
-        int extra = -1;
         numOptionSelection = Util.userPromptInt(Messages.TOPPING_SCREEN_OPTIONS(topping.getOptions()));
         if (numOptionSelection == 0) {
             return toppings;
         }
         try {
             topping.setName(topping.getOptions().get(numOptionSelection - 1));
-            if (!topping.getType().equals("Regular")) {
-                do {
-                    extra = Util.userPromptExtra(Messages.EXTRA_SCREEN_OPTIONS);
-                    topping.setExtra(extra);
-                } while (extra == -1);
+            if (topping instanceof Regular) {
+                topping.setExtra(Util.userPromptExtra(Messages.EXTRA_SCREEN_OPTIONS));
             }
         } catch (Exception e) {
             System.err.println("Invalid Entry");

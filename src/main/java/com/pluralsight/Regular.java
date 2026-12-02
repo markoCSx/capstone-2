@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class Regular extends Topping{
@@ -14,11 +15,20 @@ public class Regular extends Topping{
             "Anchovies");
 
     public Regular() {
-        super.setType("Regular");
     }
 
     @Override
     public List<String> getOptions() {
         return regular;
+    }
+
+    @Override
+    public String toString() {
+        return "Regular";
+    }
+
+    @Override
+    public BigDecimal getCost() {
+        return null;
     }
 }

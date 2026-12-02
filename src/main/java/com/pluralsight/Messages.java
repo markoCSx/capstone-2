@@ -81,16 +81,19 @@ public class Messages {
             """;
 
     public static String SAUCE_SCREEN_OPTIONS = """
+            Select a Sauce
             1) Marinara
             2) Alfredo
             3) Pesto
             4) BBQ
             5) Buffalo
             6) Olive Oil
+            7) No Sauce
+            0) Change Crust
             """;
 
     public static String USER_PROMPT_TOPPING_OPTIONS(Topping topping) {
-        return "(0) to go back\n" + "Would you like to add " + topping.getType() + " toppings?\n(Y/N)";
+        return "(0) to go back\n" + "Would you like to add " + topping + " toppings?\n(Y/N)";
     }
 
     public static String TOPPING_SCREEN_OPTIONS(List<String> type) {

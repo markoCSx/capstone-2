@@ -1,13 +1,13 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public abstract class Topping{
     private String name;
-    private String type;
     private boolean extra;
 
-    public Topping(){}
+    public  Topping() {}
 
     public abstract List<String> getOptions ();
 
@@ -15,25 +15,17 @@ public abstract class Topping{
         return this.name;
     }
 
-    public String getType() {
-        return this.type;
-    }
-
     public boolean getExtra () {
         return extra;
     }
 
     @Override
-    public String toString() {
-        return this.type;
-    }
+    public abstract String toString();
+
+    public abstract BigDecimal getCost();
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public void setType(String type) {
-        this.type = type;
     }
 
     public void setExtra(int extra) {

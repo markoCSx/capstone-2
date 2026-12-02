@@ -1,5 +1,6 @@
 package com.pluralsight;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class Cheese extends Topping {
@@ -9,12 +10,19 @@ public class Cheese extends Topping {
             "Goat Cheese",
             "Feta");
 
-    public Cheese() {
-        super.setType("Cheese");
-    }
 
     @Override
     public List<String> getOptions() {
         return cheeses;
+    }
+
+    @Override
+    public String toString() {
+        return "Cheese";
+    }
+
+    @Override
+    public BigDecimal getCost() {
+        return null;
     }
 }
