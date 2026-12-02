@@ -19,6 +19,9 @@ public class OrderScreen {
                 case "3" -> addGarlicKnots();
                 case "4" -> optionSelect = checkOut();
                 case "5" -> removeItem();
+                case "0" -> {
+                    break;
+                }
                 default -> {
                     System.err.println("Invalid Entry Please Try Again");
                     break;
