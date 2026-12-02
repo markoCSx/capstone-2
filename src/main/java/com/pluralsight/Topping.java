@@ -22,6 +22,8 @@ public abstract class Topping{
     @Override
     public abstract String toString();
 
+    public abstract void replaceTopping(String topping);
+
     public abstract BigDecimal getCost(String pizzaDiameter);
 
     public void setName(String name) {

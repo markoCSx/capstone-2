@@ -11,7 +11,7 @@ public class ReceiptWriter {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
         String formattedTime = localDateTime.format(formatter);
         try {
-            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("src/main/Receipts/" + formattedTime + ".txt"));
+            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("src/main/receipts/" + formattedTime + ".txt"));
             String line = cart.getBill();
             bufferedWriter.write(line);
             bufferedWriter.close();

@@ -1,11 +1,24 @@
 package com.pluralsight;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class Side extends Topping{
-    public static List<String> side = List.of("Red Pepper",
+    public static List<String> sideList = List.of("Red Pepper",
             "Parmesan");
+
+    public static List<String> side = new ArrayList<>(sideList);
+
+    public void replaceTopping(String topping) {
+        int index = side.indexOf(topping);
+        if (topping.contains("Remove")) {
+            side.set(index, sideList.get(index));
+        } else {
+            side.set(index, "Remove " + sideList.get(index));
+        }
+    }
 
     @Override
     public List<String> getOptions() {

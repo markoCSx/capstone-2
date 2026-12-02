@@ -199,6 +199,7 @@ public class OrderScreen {
             if (!(topping instanceof Regular) && !(topping instanceof Side)) {
                 topping.setExtra(Util.userPromptExtra(Messages.EXTRA_SCREEN_OPTIONS));
             }
+            topping.replaceTopping(topping.getName());
         } catch (Exception e) {
             System.err.println("Invalid Entry");
             return toppings;

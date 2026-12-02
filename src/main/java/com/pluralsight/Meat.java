@@ -1,15 +1,29 @@
 package com.pluralsight;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class Meat extends Topping{
-    public static List<String> meats = List.of("Pepperoni",
+    public static List<String> meatsList = List.of("Pepperoni",
             "Sausage",
             "Ham",
             "Bacon",
             "Chicken",
             "Meatball");
+
+    public static List<String> meats = new ArrayList<>(meatsList);
+
+    @Override
+    public void replaceTopping(String topping) {
+        int index = meats.indexOf(topping);
+        if (topping.contains("Remove")) {
+            meats.set(index, meatsList.get(index));
+        } else {
+            meats.set(index, "Remove " + meatsList.get(index));
+        }
+    }
 
     @Override
     public List<String> getOptions() {
