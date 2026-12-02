@@ -19,6 +19,7 @@ public class OrderScreen {
                 case "3" -> addGarlicKnots();
                 case "4" -> optionSelect = checkOut();
                 default -> {
+                    System.err.println("Invalid Entry Please Try Again");
                     break;
                 }
             }
@@ -57,6 +58,7 @@ public class OrderScreen {
                         return;
                     }
                     default -> {
+                        System.err.println("Invalid Entry Please Try Again");
                         break;
                     }
                 }
@@ -69,6 +71,7 @@ public class OrderScreen {
                     case "3" -> size = Size.LARGE;
                     case "0" -> name = "";
                     default -> {
+                        System.err.println("Invalid Entry Please Try Again");
                         break;
                      }
                 }
@@ -118,7 +121,12 @@ public class OrderScreen {
                     pizza = confirmItem(newPizza);
                 }
                 case "0" -> {
+
                     return;
+                }
+                default -> {
+                    System.err.println("Invalid Entry Please Try Again");
+                    break;
                 }
             }
         } while (!pizza);
@@ -140,6 +148,7 @@ public class OrderScreen {
                 return sauce;
             }
             default -> {
+                System.err.println("Invalid Entry Please Try Again");
                 break;
             }
         }
@@ -160,6 +169,7 @@ public class OrderScreen {
                 return size;
             }
             default -> {
+                System.err.println("Invalid Entry Please Try Again");
                 break;
             }
         }
@@ -181,6 +191,7 @@ public class OrderScreen {
                 return crust;
             }
             default -> {
+                System.err.println("Invalid Entry Please Try Again");
                 break;
             }
         }
@@ -199,6 +210,7 @@ public class OrderScreen {
         try {
             topping.setName(topping.getOptions().get(numOptionSelection - 1));
             if (topping.replaceTopping(topping.getName())) {
+                topping.setName(topping.getOptions().get(numOptionSelection - 1));
                 return removeTopping(toppings, topping.getName());
             }
             if (!(topping instanceof Regular) && !(topping instanceof Side)) {
@@ -226,9 +238,15 @@ public class OrderScreen {
         String optionSelection = "";
         do {
             optionSelection = Util.userPrompt(Messages.CONFIRM_ITEM(item));
-            if (optionSelection.equalsIgnoreCase("y")) {
-                cart.addItem(item);
-                return true;
+            switch (optionSelection) {
+                case "y" -> {
+                    cart.addItem(item);
+                    return true;
+                }
+                default -> {
+                    System.err.println("Invalid Entry Please Try Again");
+                    break;
+                }
             }
         } while (!optionSelection.equalsIgnoreCase("y") && !optionSelection.equalsIgnoreCase("n"));
         return false;

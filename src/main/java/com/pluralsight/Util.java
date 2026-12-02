@@ -38,9 +38,6 @@ public abstract class Util{
             if (userText.equalsIgnoreCase("n")) {
                 extra = 0;
             }
-            if (extra == -1) {
-                System.err.println("Invalid Entry");
-            }
         } while (extra == -1);
         return extra;
     }

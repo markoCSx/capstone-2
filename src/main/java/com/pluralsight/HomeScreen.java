@@ -7,7 +7,12 @@ public class HomeScreen {
         System.out.println(Messages.WELCOME_MESSAGE);
         do {
             optionSelection = Util.userPrompt(Messages.HOME_SCREEN_OPTIONS);
-            if (optionSelection.equals("1")) { processNewOrder(); }
+            switch (optionSelection) {
+                case "1" -> processNewOrder();
+                default -> {
+                    System.err.println("Invalid Option Please Try Again");
+                }
+            }
         } while (!optionSelection.equals("0"));
     }
 
