@@ -50,6 +50,11 @@ public class Messages {
             (Enter to continue)
             """;
 
+    public static String REMOVE_ITEM = """
+            0. Cancel
+            Remove Item: (number)
+            """;
+
     public static String CONFIRM_PURCHASE = """
             Confirm Purchase (Y/N)
             """;

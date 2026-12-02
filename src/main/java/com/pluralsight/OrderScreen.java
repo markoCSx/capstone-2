@@ -18,12 +18,22 @@ public class OrderScreen {
                 case "2" -> addDrink();
                 case "3" -> addGarlicKnots();
                 case "4" -> optionSelect = checkOut();
+                case "5" -> removeItem();
                 default -> {
                     System.err.println("Invalid Entry Please Try Again");
                     break;
                 }
             }
         } while (!optionSelect.equals("0"));
+    }
+
+    private void removeItem() {
+       ArrayList<Integer> indexes = cart.getItems();
+       int optionSelection = Util.userPromptInt(Messages.REMOVE_ITEM);
+       if (optionSelection == 0) {
+           return;
+       }
+       cart.removeItem(indexes.get(optionSelection - 1));
     }
 
     private String checkOut() {

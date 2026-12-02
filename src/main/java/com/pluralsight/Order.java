@@ -21,6 +21,55 @@ public class Order {
         return false;
     }
 
+    public void removeItem(int index) {
+        cart.remove(index);
+    }
+
+    public ArrayList<Integer> getItems(){
+        boolean option = false;
+        int counter = 1;
+        ArrayList<Integer> indexes = new ArrayList<>();
+        String receipt = "";
+        for (Item item : cart) {
+            if (item instanceof Pizza) {
+                if (!option){
+                    receipt += "Pizza(s)---------------------------------\n";
+                    option = true;
+                }
+                receipt += counter + ". " + item + "\n";
+                counter ++;
+                indexes.add(cart.indexOf(item));
+            }
+        }
+        option = false;
+        for (Item item : cart) {
+            if (item instanceof Drink) {
+                if (!option){
+                    receipt += "Drink(s)---------------------------------\n";
+                    option = true;
+                }
+                receipt += counter + ". " + item + "\n";
+                counter ++;
+                indexes.add(cart.indexOf(item));
+            }
+        }
+        option = false;
+        for (Item item : cart) {
+            if (item instanceof GarlicKnot) {
+                if (!option){
+                    receipt += "Side(s)----------------------------------\n";
+                    option = true;
+                }
+                receipt += counter + ". " + item + "\n";
+                counter ++;
+                indexes.add(cart.indexOf(item));
+            }
+        }
+        receipt += "-----------------------------------------\n";
+        System.out.println(receipt);
+        return indexes;
+    }
+
     public String getBill () {
         boolean option = false;
         BigDecimal bill = BigDecimal.ZERO;
