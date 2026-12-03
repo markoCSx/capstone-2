@@ -324,17 +324,23 @@ public class OrderScreen {
                 //uses that name to now find the topping in the ArrayList and ELIMINATE IT
                 return removeTopping(toppings, topping.getName());
             }
+            //This is to skip asking user for extra of a topping
             if (!(topping instanceof Regular) && !(topping instanceof Side)) {
+                //Prompts user if they want extra of the topping
                 topping.setExtra(Util.userPromptExtra(Messages.EXTRA_SCREEN_OPTIONS));
             }
         } catch (Exception e) {
+            //if their input is not on the menu
             System.err.println("Invalid Entry");
+            //turn back
             return toppings;
         }
+        //after all the checks add the topping to the ArrayList then return it
         toppings.add(topping);
         return toppings;
     }
 
+    //takes an ArrayList of Topping and a Name then loops through all the toppings until it finds it, removes it then sends back new List
     private ArrayList<Topping> removeTopping(ArrayList<Topping> toppings, String name) {
         for (Topping currentTopping : toppings) {
             if (currentTopping.getName().equals(name)) {
@@ -345,6 +351,7 @@ public class OrderScreen {
         return toppings;
     }
 
+    //takes an Item displays the Items description then prompts the user if they like what they see
     public boolean confirmItem (Item item) {
         String optionSelection = "";
         do {
@@ -355,6 +362,7 @@ public class OrderScreen {
                     return true;
                 }
                 case "n" -> {
+                    //for continuity and avoiding the error message
                     break;
                 }
                 default -> {
