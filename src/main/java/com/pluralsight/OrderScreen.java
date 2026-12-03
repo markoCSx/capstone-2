@@ -271,8 +271,9 @@ public class OrderScreen {
         return size;
     }
 
-
+    //method for crust selection
     private String crustPrompt (String crust) {
+        //prompts user for crust choice with displayed options
         String optionSelection = Util.userPrompt(Messages.PIZZA_CRUST_SCREEN_OPTIONS);
         switch (optionSelection) {
             case "1" -> crust = "Thin";
@@ -280,30 +281,47 @@ public class OrderScreen {
             case "3" -> crust = "Thick";
             case "4" -> crust = "Cauliflower";
             case "0" -> {
+                //changes screen selection to previous menu
                 Util.screen --;
                 return crust;
             }
             default -> {
+                //For unsupported inputs
                 System.err.println("Invalid Entry Please Try Again");
                 break;
             }
         }
+        //if a selection was made update screen to reflect so
         if (!crust.isEmpty()) {
+            //next screen
             Util.screen ++;
         }
+        //return crust
         return crust;
     }
 
+    //add topping selection, supports all types of toppings, handles removing topping as well
     private ArrayList<Topping> addTopping (ArrayList<Topping> toppings, Topping topping) {
+        //using int for option selection
         int numOptionSelection = -1;
+        //prompts user for selection and converts to int
         numOptionSelection = Util.userPromptInt(Messages.TOPPING_SCREEN_OPTIONS(topping.getOptions()));
+        //if 0 or -1 (-1 if it wasn't changed caused by invalid input)
         if (numOptionSelection == 0 || numOptionSelection == -1) {
+            //exit
             return toppings;
         }
+        //In case input is a number not a present option
         try {
+            //grabs the selected option from an ArrayList of toppings and sets the created toppings name from the selection
+            //-1 because options are presented 1 off of the index
             topping.setName(topping.getOptions().get(numOptionSelection - 1));
+            //Calls method replaceTopping, which replaces the topping in the ArrayList with "Remove" in front of it then returns false
+            //If it already had remove in front of it changes it back then returns true then runs code below
             if (topping.replaceTopping(topping.getName())) {
+                //uses the changed name (the version without "Remove")
                 topping.setName(topping.getOptions().get(numOptionSelection - 1));
+                //uses that name to now find the topping in the ArrayList and ELIMINATE IT
                 return removeTopping(toppings, topping.getName());
             }
             if (!(topping instanceof Regular) && !(topping instanceof Side)) {
