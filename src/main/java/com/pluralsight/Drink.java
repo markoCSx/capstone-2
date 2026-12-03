@@ -10,6 +10,7 @@ public class Drink extends Item{
         this.size = size;
     }
 
+    @Override
     public BigDecimal getCost () {
         if (size == Size.LARGE) {
             return new BigDecimal("3.00");
