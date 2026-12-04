@@ -23,6 +23,7 @@ public class Pizza extends Item{
         this.sauce = sauce;
     }
 
+    //gets price of pizza based on size alone
     public BigDecimal pizzaSizeCost() {
         BigDecimal totalCost = BigDecimal.ZERO;
         switch (pizzaDiameter) {
@@ -33,6 +34,7 @@ public class Pizza extends Item{
         return totalCost;
     }
 
+    //gets price of total pizza using pizzaSizeCost and each individual toppings getCost
     @Override
     public BigDecimal getCost() {
         BigDecimal totalCost = BigDecimal.ZERO;
@@ -43,50 +45,50 @@ public class Pizza extends Item{
         return totalCost;
     }
 
+
     @Override
     public String toString() {
         int counter = 0;
         String pizzaFormat = String.format("(%s) %s %s %s",this.pizzaDiameter, this.crust, this.sauce, super.getName());
         String pizza = String.format("%-35s %s", pizzaFormat, getCost());
+        boolean meat = false;
+        boolean cheese = false;
+        boolean regular = false;
+        boolean side = false;
+        String meatTopping = "";
+        String cheeseTopping = "";
+        String regularTopping = "";
+        String sideTopping = "";
         for (Topping currentTopping : toppings) {
             if (currentTopping instanceof Meat) {
-                if (counter == 0) {
-                    pizza += String.format("\n%10s Topping(s)", currentTopping);
-                    counter ++;
+                if (!meat) {
+                    meatTopping += String.format("\n%10s Topping(s)", currentTopping);
+                    meat = true;
                 }
-                pizza += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
+                meatTopping += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
             }
-        }
-        counter = 0;
-        for (Topping currentTopping : toppings) {
             if (currentTopping instanceof Cheese) {
-                if (counter == 0) {
-                    pizza += String.format("\n%10s Topping(s)", currentTopping);
-                    counter ++;
+                if (!cheese) {
+                    cheeseTopping += String.format("\n%10s Topping(s)", currentTopping);
+                    cheese = true;
                 }
-                pizza += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
+                cheeseTopping += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
             }
-        }
-        counter = 0;
-        for (Topping currentTopping : toppings) {
             if (currentTopping instanceof Regular) {
-                if (counter == 0) {
-                    pizza += String.format("\n%10s Topping(s)", currentTopping);
-                    counter ++;
+                if (!regular) {
+                    regularTopping += String.format("\n%10s Topping(s)", currentTopping);
+                    regular = true;
                 }
-                pizza += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
+                regularTopping += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
             }
-        }
-        counter = 0;
-        for (Topping currentTopping : toppings) {
             if (currentTopping instanceof Side) {
-                if (counter == 0) {
-                    pizza += String.format("\n%10s", "Seasoning(s)");
-                    counter ++;
+                if (!side) {
+                    sideTopping += String.format("\n%10s", "Seasoning(s)");
+                    side = true;
                 }
-                pizza += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
+                sideTopping += String.format("\n%20s %15s %s", currentTopping.getName(), " ", currentTopping.getCost(this.pizzaDiameter));
             }
         }
-        return pizza;
+        return String.format("%-35s %s", pizzaFormat, getCost()) + meatTopping + cheeseTopping + regularTopping + sideTopping;
     }
 }
