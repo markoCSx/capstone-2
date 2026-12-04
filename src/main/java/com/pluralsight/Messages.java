@@ -3,6 +3,7 @@ package com.pluralsight;
 import java.util.List;
 
 public class Messages {
+    //All the Strings that get printed to the screen
 
     public static String WELCOME_MESSAGE = """
             Welcome!
@@ -41,6 +42,7 @@ public class Messages {
             3) Large
             0) Change Drink
             """;
+
 
     public static String CONFIRM_ITEM (Item item) {
         return "Add to cart\n" + item + "\n(Y/N)";
@@ -107,10 +109,7 @@ public class Messages {
             0) Go back
             """;
 
-    public static String USER_PROMPT_TOPPING_OPTIONS(Topping topping) {
-        return "(0) to go back\n" + "Would you like to add " + topping + " toppings?\n(Y/N)";
-    }
-
+    //Takes a list and turns it into a string with an intro/outro message
     public static String TOPPING_SCREEN_OPTIONS(List<String> type) {
         String toppingsString = "Pick a Topping\n";
         for (int i = 0; i < type.size(); i++) {

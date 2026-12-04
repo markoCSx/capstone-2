@@ -6,14 +6,17 @@ import java.util.ArrayList;
 public class Order {
     private ArrayList<Item> cart;
 
+    //When constructed create an ArrayList of Items
     public Order () {
         cart = new ArrayList<>();
     }
 
+    //Adds argument to ArrayList
     public void addItem (Item item) {
         cart.add(item);
     }
 
+    //Checks if Field ArrayList (cart) is empty returns true/false
     public boolean isEmpty() {
         if (cart.isEmpty()) {
             return true;
@@ -21,94 +24,101 @@ public class Order {
         return false;
     }
 
+    //takes the index that was prompted from the user and removes the Item
     public void removeItem(int index) {
         cart.remove(index);
     }
 
+    //creates an ArrayList of integers based on how the items were displayed for the user to select as an Item to remove
     public ArrayList<Integer> getItems(){
-        boolean option = false;
+        //variable used to print a first time String, only if there is an instance of an Item and only once
+        boolean pizza = false;
+        boolean drink = false;
+        boolean side = false;
+        //to display the user what they should input to remove the specific Item
         int counter = 1;
+        //index in order of displayed Items
         ArrayList<Integer> indexes = new ArrayList<>();
-        String receipt = "";
+        //initiating Strings to be collected and printed to screen
+        String pizzaReceipt = "";
+        String drinkReceipt = "";
+        String sideReceipt = "";
         for (Item item : cart) {
             if (item instanceof Pizza) {
-                if (!option){
-                    receipt += "Pizza(s)---------------------------------\n";
-                    option = true;
+                if (!pizza){
+                    //prints only once if theres a pizza
+                    pizzaReceipt += "Pizza(s)---------------------------------\n";
+                    pizza = true;
                 }
-                receipt += counter + ". " + item + "\n";
+                //adds the "index" to the description of the Item
+                pizzaReceipt += counter + ". " + item + "\n";
                 counter ++;
                 indexes.add(cart.indexOf(item));
             }
-        }
-        option = false;
-        for (Item item : cart) {
             if (item instanceof Drink) {
-                if (!option){
-                    receipt += "Drink(s)---------------------------------\n";
-                    option = true;
+                if (!drink){
+                    //prints only once if there's a drink
+                    drinkReceipt += "Drink(s)---------------------------------\n";
+                    drink = true;
                 }
-                receipt += counter + ". " + item + "\n";
+                //adds the "index" to the description of the Item
+                drinkReceipt += counter + ". " + item + "\n";
                 counter ++;
                 indexes.add(cart.indexOf(item));
             }
-        }
-        option = false;
-        for (Item item : cart) {
             if (item instanceof GarlicKnot) {
-                if (!option){
-                    receipt += "Side(s)----------------------------------\n";
-                    option = true;
+                if (!side){
+                    //prints only once if there's a side
+                    sideReceipt += "Side(s)----------------------------------\n";
+                    side = true;
                 }
-                receipt += counter + ". " + item + "\n";
+                //adds the "index" to the description of the Item
+                sideReceipt += counter + ". " + item + "\n";
                 counter ++;
                 indexes.add(cart.indexOf(item));
             }
         }
-        receipt += "-----------------------------------------\n";
+        //puts the strings together for a print
+        String receipt = pizzaReceipt + drinkReceipt + sideReceipt + "-----------------------------------------\n";
         System.out.println(receipt);
+        //Sends the sorted index to match the displayed Items
         return indexes;
     }
 
+    //prints all the items with total cost at the end
     public String getBill () {
-        boolean option = false;
         BigDecimal bill = BigDecimal.ZERO;
-        String receipt = "";
+        boolean pizza = false;
+        boolean drink = false;
+        boolean side = false;
+        String pizzaReceipt = "";
+        String drinkReceipt = "";
+        String sideReceipt = "";
         for (Item item : cart) {
             if (item instanceof Pizza) {
-                if (!option){
-                    receipt += "Pizza(s)---------------------------------\n";
-                    option = true;
+                if (!pizza){
+                    pizzaReceipt += "Pizza(s)---------------------------------\n";
+                    pizza = true;
                 }
-                receipt += item + "\n";
-                bill = bill.add(item.getCost());
+                pizzaReceipt += item + "\n";
             }
-        }
-        option = false;
-        for (Item item : cart) {
             if (item instanceof Drink) {
-                if (!option){
-                    receipt += "Drink(s)---------------------------------\n";
-                    option = true;
+                if (!drink){
+                    drinkReceipt += "Drink(s)---------------------------------\n";
+                    drink = true;
                 }
-                receipt += item + "\n";
-                bill = bill.add(item.getCost());
+                drinkReceipt += item + "\n";
             }
-        }
-        option = false;
-        for (Item item : cart) {
             if (item instanceof GarlicKnot) {
-                if (!option){
-                    receipt += "Side(s)----------------------------------\n";
-                    option = true;
+                if (!side){
+                    sideReceipt += "Side(s)----------------------------------\n";
+                    side = true;
                 }
-                receipt += item + "\n";
-                bill = bill.add(item.getCost());
+                sideReceipt += item + "\n";
             }
+            bill = bill.add(item.getCost());
         }
-        receipt += "-----------------------------------------\n";
-        receipt += String.format("Total %34s", "$" + bill);
-        return receipt;
+        return pizzaReceipt + drinkReceipt + sideReceipt + "-----------------------------------------\n" + String.format("Total %34s", "$" + bill);
     }
 
 }
