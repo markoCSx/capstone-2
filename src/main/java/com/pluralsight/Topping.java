@@ -8,7 +8,7 @@ public abstract class Topping{
     private String name;
     private boolean extra;
 
-    //region Topping Lists
+    //region Topping Lists immutable and mutable
     public static List<String> meatsList = List.of("Pepperoni",
             "Sausage",
             "Ham",
@@ -37,20 +37,23 @@ public abstract class Topping{
     public static List<String> side = new ArrayList<>(sideList);
     //endregion
 
+    //resets the mutable Lists with the immutable version
     public static void resetToppingLists(){
         meats = new ArrayList<>(meatsList);
         cheeses = new ArrayList<>(cheesesList);
         side = new ArrayList<>(sideList);
     }
 
+    //Forces the subclasses to get their mutable Topping List
     public abstract List<String> getOptions ();
+
 
     public String getName() {
         return this.name;
     }
 
     public boolean getExtra () {
-        return extra;
+        return this.extra;
     }
 
     @Override

@@ -11,15 +11,15 @@ public abstract class Item {
         this.name = name;
     }
 
-    //Forces child classes to return a cost
+    //Forces subclasses to return a cost
     public abstract BigDecimal getCost ();
 
-    //Allows child classes to retrieve their name
+    //Allows subclasses to retrieve their name
     public String getName () {
         return name;
     }
 
-    //Forces child classes to return a description of what they are
+    //Forces subclasses to return a description of what they are
     @Override
     public abstract String toString();
 }
