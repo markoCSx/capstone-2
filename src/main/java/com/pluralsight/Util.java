@@ -3,6 +3,7 @@ package com.pluralsight;
 import java.util.Scanner;
 
 public abstract class Util{
+
     public static Scanner scanner = new Scanner(System.in);
     //to switch the screens without passing it through the parameter
     public static int screen = 1;
