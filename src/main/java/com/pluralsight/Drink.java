@@ -10,6 +10,7 @@ public class Drink extends Item{
         this.size = size;
     }
 
+    //drink cost depending on size
     @Override
     public BigDecimal getCost () {
         if (size == Size.LARGE) {
@@ -21,6 +22,7 @@ public class Drink extends Item{
         }
     }
 
+    //drink description
     @Override
     public String toString() {
         return "(" + String.format("%s", size).charAt(0) + ") " + getName() + String.format("%27s ", getCost());

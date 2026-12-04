@@ -46,11 +46,10 @@ public class Pizza extends Item{
     }
 
 
+    //pizza description
     @Override
     public String toString() {
-        int counter = 0;
         String pizzaFormat = String.format("(%s) %s %s %s",this.pizzaDiameter, this.crust, this.sauce, super.getName());
-        String pizza = String.format("%-35s %s", pizzaFormat, getCost());
         boolean meat = false;
         boolean cheese = false;
         boolean regular = false;
