@@ -47,26 +47,32 @@ public abstract class Topping{
     //Forces the subclasses to get their mutable Topping List
     public abstract List<String> getOptions ();
 
-
+    //returns Topping name
     public String getName() {
         return this.name;
     }
 
+    //returns if the Topping is extra or not
     public boolean getExtra () {
         return this.extra;
     }
 
+    //Forces subclasses to have a description
     @Override
     public abstract String toString();
 
+    //Forces subclasses to have a replace topping method
     public abstract boolean replaceTopping(String topping);
 
+    //Forces subclasses to have a get cost method
     public abstract BigDecimal getCost(String pizzaDiameter);
 
+    //To be able to change the Topping name and therefore how it's presented in the mutable List
     public void setName(String name) {
         this.name = name;
     }
 
+    //to set if there's extra of the Topping
     public void setExtra(int extra) {
         if (extra == 1) {
             this.extra = true;

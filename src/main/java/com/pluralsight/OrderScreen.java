@@ -72,7 +72,7 @@ public class OrderScreen {
             //Shows user their Order (cart) List
             System.out.println(cart.getBill());
             //Gives user option to confirm or decline their Order
-            optionSelection = Util.userPromptExtra(Messages.CONFIRM_PURCHASE);
+            optionSelection = Util.userPromptYesNoQuestion(Messages.CONFIRM_PURCHASE);
             if (optionSelection == 1) {
                 ReceiptWriter.writeReceipt(cart);
                 //Returns 0 to exit the main menu and go back to the home screen
@@ -327,7 +327,7 @@ public class OrderScreen {
             //This is to skip asking user for extra of a topping
             if (!(topping instanceof Regular) && !(topping instanceof Side)) {
                 //Prompts user if they want extra of the topping
-                topping.setExtra(Util.userPromptExtra(Messages.EXTRA_SCREEN_OPTIONS));
+                topping.setExtra(Util.userPromptYesNoQuestion(Messages.EXTRA_SCREEN_OPTIONS));
             }
         } catch (Exception e) {
             //if their input is not on the menu
