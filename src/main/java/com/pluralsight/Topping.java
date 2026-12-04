@@ -41,6 +41,7 @@ public abstract class Topping{
     public static void resetToppingLists(){
         meats = new ArrayList<>(meatsList);
         cheeses = new ArrayList<>(cheesesList);
+        regular = new ArrayList<>(regularList);
         side = new ArrayList<>(sideList);
     }
 

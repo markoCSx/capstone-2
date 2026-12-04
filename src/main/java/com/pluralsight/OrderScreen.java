@@ -352,7 +352,7 @@ public class OrderScreen {
     }
 
     //takes an Item displays the Items description then prompts the user if they like what they see
-    public boolean confirmItem (Item item) {
+    private boolean confirmItem (Item item) {
         String optionSelection = "";
         do {
             optionSelection = Util.userPrompt(Messages.CONFIRM_ITEM(item));

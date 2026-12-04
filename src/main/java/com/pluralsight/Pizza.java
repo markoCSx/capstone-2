@@ -4,9 +4,9 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Pizza extends Item{
+    ArrayList<Topping> toppings;
     String pizzaDiameter;
     String crust;
-    ArrayList<Topping> toppings;
     String sauce;
 
     public Pizza(String name, Size size, String crust, ArrayList<Topping> toppings, String sauce) {
