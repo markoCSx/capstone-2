@@ -1,0 +1,14 @@
+Pizza(s)---------------------------------
+(16") Regular Marinara Pizza        24.15
+      Meat Topping(s)
+           Pepperoni                 4.50
+    Cheese Topping(s)
+          Mozzarella                 3.15
+   Regular Topping(s)
+           Pineapple                 0.00
+Drink(s)---------------------------------
+(L) Coca-Cola                       3.00 
+Side(s)----------------------------------
+(4) Garlic Knots                    1.50 
+-----------------------------------------
+Total                             $28.65
