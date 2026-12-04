@@ -86,5 +86,5 @@ Confirm Purchase (Y/N)
 <details>
 <summary>UML Flash Bang ⚠️</summary>
 
-![capstone-2-UML.png](main/images/capstone-2-UML.png)
+![capstone-2-UML.png](src/main/images/capstone-2-UML.png)
 </details>
